@@ -1059,7 +1059,7 @@ ${err.stack ?? ""}`.toLowerCase();
               "addTransitionType can only be called inside a `startTransition()` callback. It must be associated with a specific Transition."
             ), startTransition(addTransitionType.bind(null, type));
         }
-        function enqueueTask(task2) {
+        function enqueueTask(task) {
           if (null === enqueueTaskImpl)
             try {
               var requireString = ("require" + Math.random()).slice(0, 7);
@@ -1077,7 +1077,7 @@ ${err.stack ?? ""}`.toLowerCase();
                 channel.port2.postMessage(void 0);
               };
             }
-          return enqueueTaskImpl(task2);
+          return enqueueTaskImpl(task);
         }
         function aggregateErrors(errors) {
           return 1 < errors.length && "function" === typeof AggregateError ? new AggregateError(errors) : errors[0];
@@ -1795,8 +1795,8 @@ ${err.stack ?? ""}`.toLowerCase();
         exports.unstable_NormalPriority = 3;
         exports.unstable_Profiling = null;
         exports.unstable_UserBlockingPriority = 2;
-        exports.unstable_cancelCallback = function(task2) {
-          task2.callback = null;
+        exports.unstable_cancelCallback = function(task) {
+          task.callback = null;
         };
         exports.unstable_forceFrameRate = function(fps) {
           0 > fps || 125 < fps ? console.error(
@@ -15828,12 +15828,12 @@ ${err.stack ?? ""}`.toLowerCase();
         }
         function finishedViewTransition(lanes) {
           if (0 !== (animatingLanes & lanes)) {
-            var task2 = animatingTask;
+            var task = animatingTask;
             animatingLanes &= ~lanes;
             animatingTask = null;
-            0 !== (lanes & 4194048) && 0 === (workInProgressRootRenderLanes & 4194048) && 0 === (pendingEffectsLanes & 4194048) && (setCurrentTrackFromLanes(256), logAnimatingPhase(transitionClampTime, now$1(), task2));
-            0 !== (lanes & 62914560) && 0 === (workInProgressRootRenderLanes & 62914560) && 0 === (pendingEffectsLanes & 62914560) && (setCurrentTrackFromLanes(4194304), logAnimatingPhase(retryClampTime, now$1(), task2));
-            0 !== (lanes & 2080374784) && 0 === (workInProgressRootRenderLanes & 2080374784) && 0 === (pendingEffectsLanes & 2080374784) && (setCurrentTrackFromLanes(268435456), logAnimatingPhase(idleClampTime, now$1(), task2));
+            0 !== (lanes & 4194048) && 0 === (workInProgressRootRenderLanes & 4194048) && 0 === (pendingEffectsLanes & 4194048) && (setCurrentTrackFromLanes(256), logAnimatingPhase(transitionClampTime, now$1(), task));
+            0 !== (lanes & 62914560) && 0 === (workInProgressRootRenderLanes & 62914560) && 0 === (pendingEffectsLanes & 62914560) && (setCurrentTrackFromLanes(4194304), logAnimatingPhase(retryClampTime, now$1(), task));
+            0 !== (lanes & 2080374784) && 0 === (workInProgressRootRenderLanes & 2080374784) && 0 === (pendingEffectsLanes & 2080374784) && (setCurrentTrackFromLanes(268435456), logAnimatingPhase(idleClampTime, now$1(), task));
           }
         }
         function flushAfterMutationEffects() {
@@ -19105,8 +19105,8 @@ ${err.stack ?? ""}`.toLowerCase();
             if (1 === name.length) var JSCompiler_inline_result = 1;
             else
               for (var i = JSCompiler_inline_result = 0; i < name.length; i++) {
-                var rect2 = name[i];
-                0 < rect2.width && 0 < rect2.height && JSCompiler_inline_result++;
+                var rect = name[i];
+                0 < rect.width && 0 < rect.height && JSCompiler_inline_result++;
               }
             1 === JSCompiler_inline_result ? (instance = instance.style, instance.display = 1 === name.length ? "inline-block" : "block", instance.marginTop = "-" + className.paddingTop, instance.marginBottom = "-" + className.paddingBottom) : warnForBlockInsideInline(instance);
           }
@@ -19120,18 +19120,18 @@ ${err.stack ?? ""}`.toLowerCase();
           instance.viewTransitionClass = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
           "inline-block" === instance.display && (null == props ? instance.display = instance.margin = "" : (viewTransitionName = props.display, instance.display = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, viewTransitionName = props.margin, null != viewTransitionName ? instance.margin = viewTransitionName : (viewTransitionName = props.hasOwnProperty("marginTop") ? props.marginTop : props["margin-top"], instance.marginTop = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, props = props.hasOwnProperty("marginBottom") ? props.marginBottom : props["margin-bottom"], instance.marginBottom = null == props || "boolean" === typeof props ? "" : props)));
         }
-        function createMeasurement(rect2, computedStyle, element) {
+        function createMeasurement(rect, computedStyle, element) {
           element = element.ownerDocument.defaultView;
           return {
-            rect: rect2,
+            rect,
             abs: "absolute" === computedStyle.position || "fixed" === computedStyle.position,
             clip: "none" !== computedStyle.clipPath || "visible" !== computedStyle.overflow || "none" !== computedStyle.filter || "none" !== computedStyle.mask || "none" !== computedStyle.mask || "0px" !== computedStyle.borderRadius,
-            view: 0 <= rect2.bottom && 0 <= rect2.right && rect2.top <= element.innerHeight && rect2.left <= element.innerWidth
+            view: 0 <= rect.bottom && 0 <= rect.right && rect.top <= element.innerHeight && rect.left <= element.innerWidth
           };
         }
         function measureInstance(instance) {
-          var rect2 = instance.getBoundingClientRect(), computedStyle = getComputedStyle(instance);
-          return createMeasurement(rect2, computedStyle, instance);
+          var rect = instance.getBoundingClientRect(), computedStyle = getComputedStyle(instance);
+          return createMeasurement(rect, computedStyle, instance);
         }
         function measureClonedInstance(instance) {
           var measuredRect = instance.getBoundingClientRect();
@@ -19184,8 +19184,8 @@ ${err.stack ?? ""}`.toLowerCase();
                   for (var suspenseyImages = suspendedState.suspenseyImages, imgBytes = 0, i = 0; i < suspenseyImages.length; i++) {
                     var suspenseyImage = suspenseyImages[i];
                     if (!suspenseyImage.complete) {
-                      var rect2 = suspenseyImage.getBoundingClientRect();
-                      if (0 < rect2.bottom && 0 < rect2.right && rect2.top < ownerWindow.innerHeight && rect2.left < ownerWindow.innerWidth) {
+                      var rect = suspenseyImage.getBoundingClientRect();
+                      if (0 < rect.bottom && 0 < rect.right && rect.top < ownerWindow.innerHeight && rect.left < ownerWindow.innerWidth) {
                         imgBytes += estimateImageBytes(suspenseyImage);
                         if (imgBytes > estimatedBytesWithinLimit) {
                           blockingPromises.length = previousFontLoadingStatus;
@@ -24763,28 +24763,9 @@ ${err.stack ?? ""}`.toLowerCase();
   __iconData4.node;
   var CircleCheckBig = createLucideIcon(__iconData4);
 
-  // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/compass.mjs
-  init_error_capture();
-  var __iconData5 = {
-    name: "compass",
-    size: 24,
-    node: [
-      ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-      [
-        "path",
-        {
-          d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
-          key: "9ktpf1"
-        }
-      ]
-    ]
-  };
-  __iconData5.node;
-  var Compass = createLucideIcon(__iconData5);
-
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/info.mjs
   init_error_capture();
-  var __iconData6 = {
+  var __iconData5 = {
     name: "info",
     size: 24,
     node: [
@@ -24793,12 +24774,12 @@ ${err.stack ?? ""}`.toLowerCase();
       ["path", { d: "M12 8h.01", key: "e9boi3" }]
     ]
   };
-  __iconData6.node;
-  var Info = createLucideIcon(__iconData6);
+  __iconData5.node;
+  var Info = createLucideIcon(__iconData5);
 
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/loader.mjs
   init_error_capture();
-  var __iconData7 = {
+  var __iconData6 = {
     name: "loader",
     size: 24,
     node: [
@@ -24812,12 +24793,12 @@ ${err.stack ?? ""}`.toLowerCase();
       ["path", { d: "m4.9 4.9 2.9 2.9", key: "giyufr" }]
     ]
   };
-  __iconData7.node;
-  var Loader = createLucideIcon(__iconData7);
+  __iconData6.node;
+  var Loader = createLucideIcon(__iconData6);
 
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/play.mjs
   init_error_capture();
-  var __iconData8 = {
+  var __iconData7 = {
     name: "play",
     size: 24,
     node: [
@@ -24830,12 +24811,12 @@ ${err.stack ?? ""}`.toLowerCase();
       ]
     ]
   };
-  __iconData8.node;
-  var Play = createLucideIcon(__iconData8);
+  __iconData7.node;
+  var Play = createLucideIcon(__iconData7);
 
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
   init_error_capture();
-  var __iconData9 = {
+  var __iconData8 = {
     name: "triangle-exclamation-point",
     size: 24,
     node: [
@@ -24851,12 +24832,12 @@ ${err.stack ?? ""}`.toLowerCase();
     ],
     aliases: ["alert-triangle", "triangle-alert"]
   };
-  __iconData9.node;
-  var TriangleExclamationPoint = createLucideIcon(__iconData9);
+  __iconData8.node;
+  var TriangleExclamationPoint = createLucideIcon(__iconData8);
 
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/wrench.mjs
   init_error_capture();
-  var __iconData10 = {
+  var __iconData9 = {
     name: "wrench",
     size: 24,
     node: [
@@ -24869,12 +24850,12 @@ ${err.stack ?? ""}`.toLowerCase();
       ]
     ]
   };
-  __iconData10.node;
-  var Wrench = createLucideIcon(__iconData10);
+  __iconData9.node;
+  var Wrench = createLucideIcon(__iconData9);
 
   // ../../../opt/cos/layer/usr/local/lib/node_modules/lucide-react/dist/esm/icons/x.mjs
   init_error_capture();
-  var __iconData11 = {
+  var __iconData10 = {
     name: "x",
     size: 24,
     node: [
@@ -24882,8 +24863,8 @@ ${err.stack ?? ""}`.toLowerCase();
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData11.node;
-  var X = createLucideIcon(__iconData11);
+  __iconData10.node;
+  var X = createLucideIcon(__iconData10);
 
   // ../.cos/reusable/61cf039429f2/ErrorDisplay.tsx
   init_cloudAgentClient();
@@ -26680,68 +26661,9 @@ ${err.stack ?? ""}`.toLowerCase();
   // ../.cos/reusable/61cf039429f2/Toggle.tsx
   init_error_capture();
   var import_jsx_runtime29 = __toESM(require_jsx_runtime());
-  function Toggle({ checked, onChange, label, description, disabled = false, paramName }) {
-    const handleChange = (next) => {
-      onChange(next);
-      trackEvent("tool.params_changed", { changed_keys: [paramName ?? label ?? "toggle"], coalesced_count: 1 });
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
-      "label",
-      {
-        style: {
-          display: "inline-flex",
-          alignItems: description ? "flex-start" : "center",
-          gap: 10,
-          cursor: disabled ? "not-allowed" : "pointer",
-          opacity: disabled ? 0.5 : 1
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            "div",
-            {
-              role: "switch",
-              "aria-checked": checked,
-              onClick: () => !disabled && handleChange(!checked),
-              style: {
-                position: "relative",
-                width: 36,
-                height: 20,
-                borderRadius: 10,
-                background: checked ? THEME.accent : "#d4cfc7",
-                transition: "background 150ms",
-                flexShrink: 0,
-                marginTop: description ? 2 : 0
-              },
-              children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                "div",
-                {
-                  style: {
-                    position: "absolute",
-                    top: 2,
-                    left: checked ? 18 : 2,
-                    width: 16,
-                    height: 16,
-                    borderRadius: "50%",
-                    background: "#fff",
-                    boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
-                    transition: "left 150ms"
-                  }
-                }
-              )
-            }
-          ),
-          (label || description) && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 1 }, children: [
-            label && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { style: { fontSize: 13, fontWeight: 500, color: THEME.text, lineHeight: 1.3 }, children: label }),
-            description && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { style: { fontSize: 11, color: THEME.muted, lineHeight: 1.4 }, children: description })
-          ] })
-        ]
-      }
-    );
-  }
 
   // apps/matematkKaf3d/src/math.ts
   init_error_capture();
-  var themes = ["Geometrik \u015Fekiller", "Do\u011Fal say\u0131lar ve i\u015Flemler", "Geometrik nicelikler"];
   var lessons = [
     ["point", 0, "Nokta, do\u011Fru, \u0131\u015F\u0131n", "17\u201325", "\u0130ki ucu s\u0131n\u0131rl\u0131 do\u011Fru par\xE7as\u0131n\u0131, tek y\xF6nde uzayan \u0131\u015F\u0131n\u0131 ve iki y\xF6nde uzayan do\u011Fruyu kar\u015F\u0131la\u015Ft\u0131r."],
     ["circle", 0, "\xC7ember ve daire", "26\u201328", "Yar\u0131\xE7ap\u0131 de\u011Fi\u015Ftir; \xE7emberin s\u0131n\u0131r, dairenin i\xE7 b\xF6lge oldu\u011Funu g\xF6zle."],
@@ -26769,7 +26691,6 @@ ${err.stack ?? ""}`.toLowerCase();
     ["measurequiz", 2, "Nicelikler de\u011Ferlendirmesi", "164\u2013167", "Alan ile \xE7evreyi kar\u0131\u015Ft\u0131rmadan hesapla ve birimini yaz."]
   ].map(([id, unit, name, pages, goal]) => ({ id: String(id), unit: Number(unit), name: String(name), pages: String(pages), goal: String(goal) }));
   var defaults = { lesson: "angle", tab: "campus", a: 60, b: 5, c: 6, mode: "0", n: 123456789, m: 12345, turn: 30, tilt: 55, notes: {}, records: [], passed: {}, answer: "", attempts: [] };
-  var fmt = (n) => n.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
   function readNumber(n) {
     if (n === 0) return "s\u0131f\u0131r";
     const ones = ["", "bir", "iki", "\xFC\xE7", "d\xF6rt", "be\u015F", "alt\u0131", "yedi", "sekiz", "dokuz"], tens = ["", "on", "yirmi", "otuz", "k\u0131rk", "elli", "altm\u0131\u015F", "yetmi\u015F", "seksen", "doksan"];
@@ -26787,284 +26708,475 @@ ${err.stack ?? ""}`.toLowerCase();
       return Math.acos(Math.max(-1, Math.min(1, (rest[0] ** 2 + rest[1] ** 2 - v ** 2) / (2 * rest[0] * rest[1])))) * 180 / Math.PI;
     }) };
   }
-  function rect(p) {
-    if (p.lesson === "fixedP") return [p.b, 20 - p.b];
-    if (p.lesson === "fixedA") {
-      const pairs = [[1, 36], [2, 18], [3, 12], [4, 9], [6, 6]];
-      return pairs[Math.min(4, Math.max(0, Math.round(p.b) - 1))];
-    }
-    ;
-    return [p.b, p.c];
-  }
-  function task(p) {
-    const { lesson: id, a, b, c, n, m, mode } = p;
-    let expected = 0, question = "", explanation = "", result = "", valid = true;
-    const modeN = Number(mode);
-    if (["point", "perpendicular"].includes(id)) {
-      expected = id === "point" ? b : c;
-      question = id === "point" ? "Do\u011Fru par\xE7as\u0131n\u0131n modeldeki uzunlu\u011Fu ka\xE7 birim?" : "Noktadan do\u011Fruya dik uzakl\u0131k ka\xE7 birim?";
-      result = id === "point" ? `|AB| = ${b} br. Nokta boyutsuzdur; simge g\xF6r\xFCnmesi i\xE7in b\xFCy\xFCt\xFClm\xFC\u015Ft\xFCr.` : `Dik uzakl\u0131k = ${c} br; e\u011Fik yol = ${fmt(Math.hypot(b, c))} br.`;
-      explanation = "Sonlu uzunluk ile sonsuza uzanan \xE7izimi ay\u0131r.";
-    } else if (id === "circle") {
-      expected = 2 * b;
-      question = "\xC7ap ka\xE7 birimdir?";
-      result = `Yar\u0131\xE7ap = ${b} br; \xE7ap = ${2 * b} br. \xC7ember yaln\u0131z s\u0131n\u0131rd\u0131r; daire i\xE7 b\xF6lgeyle birlikte g\xF6sterilir.`;
-      explanation = "\xC7ap, yar\u0131\xE7ap\u0131n iki kat\u0131d\u0131r.";
-    } else if (id === "angle") {
-      expected = a;
-      question = "G\xF6sterilen a\xE7\u0131 ka\xE7 derece?";
-      result = `${a}\xB0 \u2022 ${a === 0 ? "S\u0131f\u0131r a\xE7\u0131" : a < 90 ? "Dar a\xE7\u0131" : a === 90 ? "Dik a\xE7\u0131" : a < 180 ? "Geni\u015F a\xE7\u0131" : a === 180 ? "Do\u011Fru a\xE7\u0131" : a < 360 ? "180\xB0\u2019den b\xFCy\xFCk a\xE7\u0131" : "Tam a\xE7\u0131"}`;
-      explanation = "Ba\u015Flang\u0131\xE7 \u0131\u015F\u0131n\u0131n\u0131n s\u0131f\u0131r\u0131ndan ba\u015Flayarak oku.";
-    } else if (["lines", "three", "pairs"].includes(id)) {
-      expected = id === "lines" ? mode === "0" ? 1 : mode === "1" ? 0 : -1 : id === "three" ? mode === "0" ? 0 : mode === "1" ? 1 : mode === "2" ? 3 : 2 : mode === "2" ? 90 - a : 180 - a;
-      question = id === "lines" ? "Kesi\u015Fim noktas\u0131 say\u0131s\u0131 ka\xE7? \xC7ak\u0131\u015F\u0131k i\xE7in \u22121 yaz." : id === "three" ? "Farkl\u0131 kesi\u015Fim noktalar\u0131n\u0131n say\u0131s\u0131 ka\xE7?" : mode === "2" ? "T\xFCmler a\xE7\u0131 ka\xE7 derece?" : "B\xFCt\xFCnler a\xE7\u0131 ka\xE7 derece?";
-      valid = id !== "pairs" || mode !== "2" || a <= 90;
-      result = id === "lines" ? ["Kesi\u015Fen: bir ortak nokta. Ters a\xE7\u0131lar e\u015Fittir.", "Paralel: ortak nokta yok.", "\xC7ak\u0131\u015F\u0131k: sonsuz ortak nokta."][modeN] : id === "three" ? ["\xDC\xE7 paralel: kesi\u015Fim yok.", "Tek merkez: bir kesi\u015Fim.", "\u0130ki\u015Fer kesi\u015Fen: \xFC\xE7 farkl\u0131 nokta.", "\u0130ki paralel ve kesen: iki kesi\u015Fim; y\xF6nde\u015F ve i\xE7 ters a\xE7\u0131lar e\u015Fit."][modeN] : `Ters a\xE7\u0131 = ${a}\xB0. B\xFCt\xFCnler = ${180 - a}\xB0.${a <= 90 ? " T\xFCmler = " + (90 - a) + "\xB0." : " Bu a\xE7\u0131n\u0131n pozitif t\xFCmleri yok."}`;
-      explanation = "Kesi\u015Fim noktalar\u0131n\u0131 ayr\u0131 say; t\xFCmler toplam\u0131 90\xB0, b\xFCt\xFCnler toplam\u0131 180\xB0.";
-    } else if (["polygon", "geoquiz"].includes(id)) {
-      expected = id === "polygon" ? b * (b - 3) / 2 : b;
-      question = id === "polygon" ? "Bu d\xFCzg\xFCn \xE7okgenin toplam k\xF6\u015Fegen say\u0131s\u0131 ka\xE7?" : "\xC7okgenin k\xF6\u015Fe say\u0131s\u0131 ka\xE7?";
-      result = `${b} kenar, ${b} k\xF6\u015Fe; ${b * (b - 3) / 2} k\xF6\u015Fegen. \u0130\xE7 a\xE7\u0131 = ${fmt((b - 2) * 180 / b)}\xB0. \u015Eekil d\xFCzg\xFCnd\xFCr.`;
-      explanation = "K\xF6\u015Fegen kom\u015Fu olmayan iki k\xF6\u015Feyi birle\u015Ftirir; ayn\u0131 \xE7izgiyi iki kez sayma.";
-    } else if (["triangle", "construct"].includes(id)) {
-      const t = triangle(b, c, a);
-      valid = t.valid;
-      expected = id === "triangle" ? 180 : b;
-      question = id === "triangle" ? "\xDC\xE7genin i\xE7 a\xE7\u0131lar\u0131 toplam\u0131 ka\xE7 derece?" : "A merkezinden kesi\u015Fim noktas\u0131na uzakl\u0131k ka\xE7 birim?";
-      result = id === "construct" ? `Merkezler aras\u0131 = ${a} br; yar\u0131\xE7aplar = ${b}, ${c} br. ${t.kind} ${t.angle}.` : `${t.kind} ${t.angle}. A\xE7\u0131lar: ${t.angles.map((x) => fmt(x) + "\xB0").join(", ")}.`;
-      explanation = id === "triangle" ? "Olu\u015Fabilen b\xFCt\xFCn \xFC\xE7genlerde i\xE7 a\xE7\u0131lar toplam\u0131 180\xB0 olur." : "Kesi\u015Fim noktas\u0131 A \xE7emberi \xFCzerindedir; uzakl\u0131k yar\u0131\xE7apa e\u015Fittir.";
-    } else if (id === "number") {
-      const exp = Math.round(b) - 1, digit = Math.floor(n / 10 ** exp) % 10;
-      expected = digit * 10 ** exp;
-      question = `Sa\u011Fdan ${b}. basamaktaki rakam\u0131n basamak de\u011Feri ka\xE7?`;
-      result = `${fmt(n)} = ${readNumber(n)}. Se\xE7ilen rakam ${digit}; de\u011Feri ${fmt(expected)}.`;
-      explanation = "Basamak de\u011Feri = rakam \xD7 basama\u011F\u0131n de\u011Feri.";
-    } else if (id === "compare") {
-      const step = 10 ** b;
-      expected = Math.round(n / step) * step;
-      question = `Birinci say\u0131n\u0131n en yak\u0131n ${fmt(step)}\u2019e yuvarlanm\u0131\u015F hali ka\xE7?`;
-      result = `${fmt(n)} ${n === m ? "=" : n > m ? ">" : "<"} ${fmt(m)}. Yuvarlanm\u0131\u015F ilk say\u0131 = ${fmt(expected)}.`;
-      explanation = "Hedef basama\u011F\u0131n sa\u011F\u0131ndaki rakam 5 veya b\xFCy\xFCkse yukar\u0131 yuvarla.";
-    } else if (["operations", "numquiz", "napier"].includes(id)) {
-      if (id === "napier") {
-        expected = n * m;
-        result = `${fmt(n)} \xD7 ${m} = ${fmt(expected)}. ${String(n).split("").map((d, i) => `${d} \xD7 ${m} \xD7 ${10 ** (String(n).length - i - 1)} = ${fmt(Number(d) * m * 10 ** (String(n).length - i - 1))}`).join("; ")}`;
-        question = "\xC7arp\u0131m ka\xE7?";
-      } else {
-        expected = mode === "0" ? n + m : mode === "1" ? n - m : mode === "2" ? n * m : Math.floor(n / m);
-        valid = mode !== "1" || n >= m;
-        question = mode === "3" ? "B\xF6l\xFCm\xFCn tam say\u0131 k\u0131sm\u0131 ka\xE7?" : "\u0130\u015Flemin sonucu ka\xE7?";
-        result = mode === "3" ? `${fmt(n)} = ${m} \xD7 ${fmt(expected)} + ${n % m}. Kalan < b\xF6len.` : `${fmt(n)} ${["+", "\u2212", "\xD7"][modeN]} ${fmt(m)} = ${fmt(expected)}.`;
-      }
-      ;
-      explanation = "\u0130\u015Flemi ters i\u015Flemle veya ara \xE7arp\u0131mlarla kontrol et.";
-    } else if (id === "missing") {
-      expected = mode === "0" ? n - m : mode === "1" ? n + m : n - m;
-      valid = mode === "1" || n >= m;
-      question = "Kutudaki do\u011Fal say\u0131 ka\xE7?";
-      result = mode === "0" ? `\u25A1 + ${fmt(m)} = ${fmt(n)}` : mode === "1" ? `\u25A1 \u2212 ${fmt(m)} = ${fmt(n)}` : `${fmt(n)} \u2212 \u25A1 = ${fmt(m)}`;
-      explanation = mode === "1" ? "Eksilen = fark + \xE7\u0131kan." : "Toplamdan bilinen toplanan\u0131 veya eksilenden fark\u0131 \xE7\u0131kar.";
-    } else if (id === "budget") {
-      expected = Math.floor(n / m);
-      question = "Bu b\xFCt\xE7eyle en fazla ka\xE7 \xFCr\xFCn al\u0131nabilir?";
-      result = `B\xFCt\xE7e ${fmt(n)} TL; birim fiyat ${fmt(m)} TL. ${expected} \xFCr\xFCn, ${fmt(expected * m)} TL tutar; ${fmt(n - expected * m)} TL kal\u0131r.`;
-      explanation = "B\xFCt\xE7eyi birim fiyata b\xF6l; kalan b\xFCt\xE7e yeni bir \xFCr\xFCn alamaz.";
-    } else {
-      const [w, h] = rect(p);
-      expected = id === "perimeter" ? 2 * (w + h) : id === "design" ? 2 * (w + h) * m : w * h;
-      question = id === "perimeter" ? "\xC7evre ka\xE7 birim?" : id === "design" ? "\xC7itin metre fiyat\u0131 ikinci say\u0131 kadar TL ise toplam \xE7it maliyeti ka\xE7 TL?" : "Alan ka\xE7 birimkare?";
-      result = `Kenarlar ${w} \xD7 ${h} br. \xC7evre = ${2 * (w + h)} br. Alan = ${w * h} br\xB2.${id === "fixedP" ? " \xC7evre her zaman 40 br." : ""}${id === "fixedA" ? " Alan her zaman 36 br\xB2." : ""}${id === "design" ? " Modelde 1 br = 1 m kabul edildi." : ""}`;
-      explanation = id === "perimeter" ? "D\xF6rt kenar\u0131 topla: 2 \xD7 (a + b)." : id === "design" ? "\xC7evre uzunlu\u011Funu metre fiyat\u0131yla \xE7arp." : "Birim kare say\u0131s\u0131 = sat\u0131r \xD7 s\xFCtun.";
-    }
-    return { question, expected, explanation, result, valid };
-  }
-  function lessonDefaults(id) {
-    return { lesson: id, answer: "", mode: "0", a: ["triangle", "construct"].includes(id) ? 6 : 60, b: id === "number" ? 5 : id === "polygon" || id === "geoquiz" ? 5 : id === "fixedA" ? 1 : 5, c: 6, n: ["number", "compare"].includes(id) ? 123456789 : id === "napier" ? 234 : 1250, m: id === "napier" ? 6 : 25 };
-  }
 
-  // apps/matematkKaf3d/src/Scenes.tsx
+  // apps/matematkKaf3d/src/Cloud.tsx
+  init_error_capture();
+  var import_react20 = __toESM(require_react());
+
+  // apps/matematkKaf3d/src/Exam.tsx
   init_error_capture();
   var import_react19 = __toESM(require_react());
-  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
-  var ink = THEME.accent;
-  function TouchLab({ p, phase = 1 }) {
-    const [zoom, setZoom] = (0, import_react19.useState)(1);
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { style: { maxWidth: "100%", overflow: "auto", maxHeight: 420, borderRadius: 16, overscrollBehavior: "contain" }, tabIndex: 0, role: "region", "aria-label": "Matematik modeli \xB7 kayd\u0131r\u0131labilir alan", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { style: { width: `${zoom * 100}%` }, children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Lab, { p, phase }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "math-row", style: { margin: "8px 0" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { variant: "secondary", disabled: zoom >= 2, onClick: () => setZoom((z) => Math.min(2, z + 0.5)), children: "Modeli b\xFCy\xFCt +" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { variant: "secondary", disabled: zoom <= 1, onClick: () => setZoom((z) => Math.max(1, z - 0.5)), children: "K\xFC\xE7\xFClt \u2212" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "math-small", "aria-live": "polite", children: [
-          Math.round(zoom * 100),
-          "%"
-        ] })
-      ] }),
-      zoom > 1 && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "math-small", children: "B\xFCy\xFCt\xFClm\xFC\u015F modeli parma\u011F\u0131nla sa\u011Fa-sola ve yukar\u0131-a\u015Fa\u011F\u0131 kayd\u0131r." })
-    ] });
-  }
-  function Lab({ p, phase = 1 }) {
-    const id = p.lesson, { a, b, c } = p;
-    const line = (x, y, X2, Y, key, color = ink, dash = false) => /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("line", { x1: x, y1: y, x2: X2, y2: Y, stroke: color, strokeWidth: 3, strokeDasharray: dash ? "6 5" : void 0 }, key);
-    const label = (x, y, s, key) => /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("text", { x, y, fill: THEME.text, fontSize: 16, children: s }, key);
-    let items = [];
-    if (["point", "perpendicular"].includes(id)) {
-      items = [line(id === "point" && p.mode !== "2" ? 150 : 65, 250, id === "point" && p.mode === "0" ? 150 + b * 22 : 550, 250, "base"), line(150, 250, 150 + b * 22, 250, "segment", THEME.success), label(145, 278, "A", "a"), label(150 + b * 22, 278, "B", "b")];
-      if (id === "point") {
-        items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: 150, cy: 250, r: 5, fill: ink }, "point"), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: 150 + b * 22, cy: 250, r: 5, fill: ink }, "pointB"));
-        if (p.mode !== "0") items.push(label(535, 256, "\u2192", "arrow"));
-        if (p.mode === "2") items.push(label(50, 256, "\u2190", "leftarrow"));
-        items.push(label(335, 224, p.mode === "0" ? "Do\u011Fru par\xE7as\u0131" : p.mode === "1" ? "I\u015F\u0131n" : "Do\u011Fru", "kind"));
-      } else {
-        items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: 150 + b * 22, cy: 250 - c * 20, r: 5, fill: ink }, "P"), line(150 + b * 22, 250 - c * 20, 150 + b * 22, 250, "perp"), line(150, 250, 150 + b * 22, 250 - c * 20, "slope", THEME.muted, true), label(155 + b * 22, 235 - c * 20, "P", "PLabel"), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("path", { d: `M${150 + b * 22},235 h15 v15`, fill: "none", stroke: ink }, "square"));
-      }
-    } else if (id === "circle") {
-      const r = b * 12;
-      items = [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: 300, cy: 180, r, fill: p.mode === "1" ? THEME.border : "none", stroke: ink, strokeWidth: 3 }, "circle"), line(300, 180, 300 + r * Math.cos(phase * 2 * Math.PI), 180 + r * Math.sin(phase * 2 * Math.PI), "radius"), line(300 - r, 180, 300 + r, 180, "diam", THEME.success, true), label(305, 170, "O", "O"), label(300, 180 + r + 25, `r = ${b} br`, "r")];
-    } else if (["angle", "pairs", "lines", "three"].includes(id)) {
-      const theta = (id === "lines" && p.mode === "1" ? 0 : a) * Math.PI / 180;
-      const cx = 300, cy = 190;
-      const ray = (angle) => [cx + 190 * Math.cos(angle), cy - 190 * Math.sin(angle)];
-      items = [line(70, cy, 550, cy, "h")];
-      if (id === "angle" || id === "pairs") {
-        for (let i = 0; i <= 180; i += 10) {
-          const t = i * Math.PI / 180;
-          items.push(line(cx + 125 * Math.cos(t), cy - 125 * Math.sin(t), cx + 135 * Math.cos(t), cy - 135 * Math.sin(t), "tick" + i, THEME.muted), label(cx + 153 * Math.cos(t) - 10, cy - 153 * Math.sin(t) + 5, String(i), "txt" + i));
-        }
-        const [X2, Y] = ray(theta);
-        items.push(line(cx, cy, X2, Y, "ray"), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("path", { d: a === 360 ? `M${cx + 60},${cy} a60,60 0 1,0 -120,0 a60,60 0 1,0 120,0` : `M${cx + 60},${cy} A60,60 0 ${a > 180 ? 1 : 0},0 ${cx + 60 * Math.cos(theta)},${cy - 60 * Math.sin(theta)}`, fill: "none", stroke: THEME.success, strokeWidth: 4 }, "arc"), label(300, 335, `${a}\xB0 \u2022 Ba\u015Flang\u0131\xE7 \u0131\u015F\u0131n\u0131 sa\u011Fa bakar`, "deg"));
-      }
-      if (id === "pairs") {
-        items.push(line(cx, cy, cx - 190 * Math.cos(theta), cy + 190 * Math.sin(theta), "opposite", THEME.success), label(70, 230, `B\xFCt\xFCnler: ${180 - a}\xB0`, "supplement"), label(430, 280, `Ters: ${a}\xB0`, "vertical"));
-      }
-      if (id === "lines") {
-        if (p.mode === "0") {
-          items.push(line(cx - 220 * Math.cos(theta), cy + 220 * Math.sin(theta), cx + 220 * Math.cos(theta), cy - 220 * Math.sin(theta), "second", THEME.success));
-        } else items.push(line(70, cy + (p.mode === "1" ? 70 : 0), 550, cy + (p.mode === "1" ? 70 : 0), "second", THEME.success));
-      }
-      if (id === "three") {
-        if (p.mode === "0") items.push(line(60, 110, 560, 110, "p1", THEME.success), line(60, 270, 560, 270, "p2", THEME.muted));
-        if (p.mode === "1") items.push(line(80, 50, 520, 330, "c1", THEME.success), line(80, 330, 520, 50, "c2", THEME.muted));
-        if (p.mode === "2") items.push(line(90, 320, 340, 45, "t1", THEME.success), line(340, 45, 530, 320, "t2", THEME.muted));
-        if (p.mode === "3") items.push(line(60, 100, 560, 100, "par", THEME.success), line(150, 335, 450, 40, "cross", THEME.muted));
-      }
-    } else if (["polygon", "geoquiz"].includes(id)) {
-      const verts = Array.from({ length: b }, (_, i) => [300 + 125 * Math.cos(i * 2 * Math.PI / b - Math.PI / 2), 180 + 125 * Math.sin(i * 2 * Math.PI / b - Math.PI / 2)]);
-      items = [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: verts.map((x) => x.join(",")).join(" "), fill: THEME.bg, stroke: ink, strokeWidth: 3 }, "poly")];
-      verts.forEach((v, i) => {
-        items.push(label(v[0] + 8, v[1], String.fromCharCode(65 + i), "v" + i));
-        if (p.mode === "1") verts.forEach((w, j) => {
-          if (j > i + 1 && !(i === 0 && j === b - 1)) items.push(line(v[0], v[1], w[0], w[1], i + ":" + j, THEME.muted, true));
-        });
-      });
-    } else if (["triangle", "construct"].includes(id)) {
-      const t = triangle(b, c, a);
-      if (t.valid) {
-        const scale = 22, d = a * scale, r = b * scale, R = c * scale, x = (r * r - R * R + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r * r - x * x));
-        const base = 320, left = 300 - d / 2;
-        items = [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: `${left},${base} ${left + d},${base} ${left + x},${base - h}`, fill: THEME.bg, stroke: ink, strokeWidth: 3 }, "triangle"), label(left - 10, base + 25, "A", "A"), label(left + d, base + 25, "B", "B"), label(left + x, base - h - 10, "C", "C")];
-        if (id === "construct") items.unshift(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: left, cy: base, r, fill: "none", stroke: THEME.success, strokeDasharray: "6 4" }, "ca"), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: left + d, cy: base, r: R, fill: "none", stroke: THEME.muted, strokeDasharray: "6 4" }, "cb"));
-      } else items = [label(160, 180, "Cesur bir deneme: \xFC\xE7gen olu\u015Fmuyor!", "invalid")];
-    } else if (["perimeter", "area", "fixedP", "fixedA", "design", "measurequiz"].includes(id)) {
-      const [w, h] = rect(p), s = Math.min(400 / w, 250 / h, 28), x = 300 - w * s / 2, y = 185 - h * s / 2;
-      items = [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { x, y, width: w * s, height: h * s, fill: THEME.bg, stroke: ink, strokeWidth: 3 }, "rect")];
-      for (let i = 1; i < w; i++) items.push(line(x + i * s, y, x + i * s, y + h * s, "v" + i, THEME.border));
-      for (let i = 1; i < h; i++) items.push(line(x, y + i * s, x + w * s, y + i * s, "h" + i, THEME.border));
-      items.push(label(x + w * s / 2, y - 12, `${w} br`, "w"), label(x + w * s + 7, y + h * s / 2, `${h} br`, "h"));
-      let d = phase * 2 * (w + h), X2 = x, Y = y;
-      if (d < w) X2 += d * s;
-      else if (d < w + h) {
-        X2 += w * s;
-        Y += (d - w) * s;
-      } else if (d < 2 * w + h) {
-        X2 += (2 * w + h - d) * s;
-        Y += h * s;
-      } else Y += (2 * (w + h) - d) * s;
-      items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("circle", { cx: X2, cy: Y, r: 7, fill: THEME.success }, "walker"));
-    } else if (id === "napier") {
-      const digs = String(p.n).split("");
-      digs.forEach((d, i) => {
-        for (let row = 1; row <= 9; row++) {
-          const v = Number(d) * row, x = 90 + i * 75, y = 35 + (row - 1) * 33;
-          items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { x, y, width: 70, height: 33, fill: row === p.m ? THEME.border : THEME.bg, stroke: THEME.muted }, "r" + i + row), line(x, y + 33, x + 70, y, "d" + i + row, THEME.muted), label(x + 8, y + 14, String(Math.floor(v / 10)), "a" + i + row), label(x + 48, y + 28, String(v % 10), "b" + i + row));
-          if (i === 0) items.push(label(50, y + 22, String(row), "row" + row));
-        }
-        items.push(label(112 + i * 75, 24, d, "head" + i));
-      });
-    } else if (["number", "compare"].includes(id)) {
-      const str = String(p.n).padStart(9, "0");
-      str.split("").forEach((d, i) => {
-        const x = 40 + i * 58;
-        items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { x, y: 125, width: 54, height: 70, fill: 9 - i === b ? THEME.border : THEME.bg, stroke: ink }, "tile" + i), label(x + 20, 164, d, "digit" + i), label(x + 8, 225, String(9 - i), "order" + i));
-      });
-      items.push(label(75, 95, "Milyonlar", "mil"), label(250, 95, "Binler", "bin"), label(425, 95, "Birler", "bir"), label(95, 300, "Alt sat\u0131r: sa\u011Fdan basamak s\u0131ras\u0131", "legend"));
-    } else {
-      const count = Math.min(100, p.lesson === "budget" ? Math.floor(p.n / p.m) : p.m);
-      for (let i = 0; i < count; i++) items.push(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { x: 65 + i % 20 * 24, y: 95 + Math.floor(i / 20) * 34, width: 18, height: 24, rx: 4, fill: i < count * phase ? THEME.accent : THEME.border }, i));
-      items.push(label(65, 310, "Kutular: ilk 100 birimin \u015Fematik g\xF6sterimi", "cap"));
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("svg", { viewBox: "0 0 600 380", style: { width: "100%", height: "auto", background: THEME.card, borderRadius: 16 }, role: "img", "aria-label": "De\u011Fi\u015Fkenlere g\xF6re g\xFCncellenen matematik modeli", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("defs", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("pattern", { id: "grid", width: "20", height: "20", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("path", { d: "M20 0H0V20", stroke: THEME.border, fill: "none", strokeWidth: 0.6 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("clipPath", { id: "frame", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { width: "600", height: "380" }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("g", { clipPath: "url(#frame)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("rect", { width: "600", height: "380", fill: "url(#grid)" }),
-        items
-      ] })
-    ] });
-  }
-  function Campus({ p, onSelect }) {
-    const project = (x, z, h = 0) => {
-      const t = p.turn * Math.PI / 180, X2 = x * Math.cos(t) - z * Math.sin(t), Z = x * Math.sin(t) + z * Math.cos(t);
-      return [400 + X2 * 1.05, 240 + Z * 0.5 - h];
-    };
-    const nodes = lessons.map((l, i) => {
-      const x = (i % 8 - 3.5) * 70, z = (Math.floor(i / 8) - 1) * 170;
-      return { l, i, x, z, pos: project(x, z) };
-    }).sort((a, b) => a.pos[1] - b.pos[1]);
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("svg", { viewBox: "0 0 800 480", style: { width: "100%", background: THEME.bg, borderRadius: 18 }, "aria-label": "D\xF6nd\xFCr\xFClebilir 3B matematik kamp\xFCs\xFC", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: [[-320, -280], [320, -280], [320, 280], [-320, 280]].map(([x, z]) => project(x, z).join(",")).join(" "), fill: THEME.border }),
-      nodes.map(({ l, i, x, z, pos }) => {
-        const corners = [[-24, -23], [24, -23], [24, 23], [-24, 23]], base = corners.map(([dx, dz]) => project(x + dx, z + dz)), top = corners.map(([dx, dz]) => project(x + dx, z + dz, 40));
-        return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("g", { onClick: () => onSelect(l.id), role: "button", tabIndex: 0, "aria-label": l.name, onKeyDown: (e) => {
-          if (e.key === "Enter" || e.key === " ") onSelect(l.id);
-        }, style: { cursor: "pointer" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("title", { children: l.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: [base[1], base[2], top[2], top[1]].map((v) => v.join(",")).join(" "), fill: THEME.muted }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: [base[2], base[3], top[3], top[2]].map((v) => v.join(",")).join(" "), fill: THEME.accent }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("polygon", { points: top.map((v) => v.join(",")).join(" "), fill: p.passed[l.id] ? THEME.success : THEME.card, stroke: THEME.accent, strokeWidth: 2 }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("text", { x: pos[0], y: pos[1] - 38, textAnchor: "middle", fill: THEME.text, fontSize: 17, fontWeight: "bold", children: i + 1 }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("text", { x: pos[0], y: pos[1] + 30, textAnchor: "middle", fill: THEME.text, fontSize: 12, children: ["Geometri", "Say\u0131", "\xD6l\xE7\xFC"][l.unit] })
-        ] }, l.id);
-      }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("text", { x: "20", y: "450", fontSize: "15", fill: THEME.text, children: "Bir binaya dokun \u2192 laboratuvara gir \u2022 24 istasyon" })
-    ] });
-  }
 
   // apps/matematkKaf3d/src/TouchSlider.tsx
   init_error_capture();
-  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
   function TouchSlider(props) {
     const { value, min = 0, max = 100, step = 1, onChange, label } = props;
     function change(d) {
       onChange(Math.max(min, Math.min(max, Math.round((value + d * step) * 1e3) / 1e3)));
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "math-touch-slider", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Slider, { ...props }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "math-stepper", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", "aria-label": label + " azalt", disabled: value <= min, onClick: () => change(-1), children: "\u2212" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { "aria-live": "polite", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "math-touch-slider", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Slider, { ...props }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "math-stepper", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { variant: "secondary", "aria-label": label + " azalt", disabled: value <= min, onClick: () => change(-1), children: "\u2212" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { "aria-live": "polite", children: [
           value,
           props.unit || ""
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", "aria-label": label + " art\u0131r", disabled: value >= max, onClick: () => change(1), children: "+" })
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { variant: "secondary", "aria-label": label + " art\u0131r", disabled: value >= max, onClick: () => change(1), children: "+" })
       ] })
     ] });
   }
 
-  // apps/matematkKaf3d/src/Cloud.tsx
+  // apps/matematkKaf3d/src/examCore.ts
   init_error_capture();
-  var import_react20 = __toESM(require_react());
+  var EXAM_VERSION = "senaryo4-v1";
+  var OUTCOMES = [
+    { id: "polygon", code: "MAT.5.3.6", name: "\xC7okgenlerin \xF6zellikleri", count: 1, tip: "Kenar, k\xF6\u015Fe, kom\u015Fuluk ve k\xF6\u015Fegenleri ay\u0131rt et." },
+    { id: "construct", code: "MAT.5.3.7", name: "Kesi\u015Fen \xE7emberlerden \xFC\xE7gen", count: 1, tip: "Merkezden \xE7ember \xFCzerindeki noktaya uzakl\u0131k yar\u0131\xE7apt\u0131r." },
+    { id: "number", code: "MAT.5.1.1", name: "\xC7ok basamakl\u0131 say\u0131lar", count: 2, tip: "Say\u0131y\u0131 b\xF6l\xFCklere ay\u0131r; rakam ile basamak de\u011Ferini kar\u0131\u015Ft\u0131rma." },
+    { id: "budget", code: "MAT.5.1.2", name: "D\xF6rt i\u015Flemli ya\u015Fam problemleri", count: 2, tip: "Verilenleri ay\u0131r, i\u015Flem s\u0131ras\u0131n\u0131 kur, sonucu kontrol et." }
+  ];
+  var F = (label, expected, type = "number", aliases) => ({ label, expected: String(expected), type, ...aliases ? { aliases } : {} });
+  function generator(seed) {
+    let x = seed >>> 0 || 1;
+    return (lo, hi) => {
+      x = Math.imul(x, 1664525) + 1013904223 >>> 0;
+      return lo + x % (hi - lo + 1);
+    };
+  }
+  function makeQuestions(seed) {
+    const rand = generator(seed), n = rand(4, 8), names = ["", "", "", "\xFC\xE7gen", "d\xF6rtgen", "be\u015Fgen", "alt\u0131gen", "yedigen", "sekizgen"], r = rand(4, 9), kind = rand(0, 2), r2 = kind === 2 ? r + 2 : r, d = kind === 0 ? r : kind === 1 ? r + 2 : r + 1;
+    const big = rand(12, 89) * 1e6 + rand(101, 899) * 1e3 + rand(101, 899), written = rand(10, 90) * 1e6 + rand(100, 899) * 1e3 + rand(100, 899), place = rand(3, 7), digit = Math.floor(written / 10 ** place) % 10, places = ["birler", "onlar", "y\xFCzler", "binler", "on binler", "y\xFCz binler", "milyonlar", "on milyonlar"];
+    const boxes = rand(12, 28), per = rand(18, 35), sold = rand(35, 95), pack = rand(8, 15), remain = boxes * per - sold, full = Math.floor(remain / pack), left = remain % pack;
+    const rows = rand(10, 16), seats = rand(20, 32), groups = [rand(35, 60), rand(35, 60), rand(35, 60)], visitors = groups.reduce((a, b) => a + b, 0), capacity = rows * seats, empty = capacity - visitors, price = rand(12, 25);
+    return [
+      { id: "polygon", lesson: "polygon", title: "\xC7okgen dedektifi", prompt: `\u015Eekildeki ${n} kenarl\u0131 d\u0131\u015Fb\xFCkey \xE7okgeni incele. K\xF6\u015Feler \xE7evre boyunca harflerle adland\u0131r\u0131ld\u0131. Bir k\xF6\u015Fegen, kom\u015Fu olmayan iki k\xF6\u015Feyi birle\u015Ftirir.`, fields: [F("\xC7okgenin ad\u0131", names[n], "text"), F("K\xF6\u015Fe say\u0131s\u0131", n), F("A k\xF6\u015Fesinden \xE7izilebilen k\xF6\u015Fegen say\u0131s\u0131", n - 3)], hint: "A k\xF6\u015Fesini kendisine ve iki kom\u015Fusuna k\xF6\u015Fegenle ba\u011Flayamazs\u0131n. Kalan k\xF6\u015Feleri say.", solution: `${n} kenar ve ${n} k\xF6\u015Fe: ${names[n]}. A k\xF6\u015Fesinden kendisine ve iki kom\u015Fusuna \xE7izim olmaz; ${n} \u2212 3 = ${n - 3} k\xF6\u015Fegen \xE7izilir. Kenar ile k\xF6\u015Fegeni ay\u0131r.`, diagram: { type: "polygon", n } },
+      { id: "circles", lesson: "construct", title: "\u0130ki \xE7ember, bir \xFC\xE7gen", prompt: `A ve B merkezli \xE7emberler P ve Q noktalar\u0131nda kesi\u015Fiyor. A \xE7emberinin yar\u0131\xE7ap\u0131 ${r} cm, B \xE7emberinin yar\u0131\xE7ap\u0131 ${r2} cm ve AB uzunlu\u011Fu ${d} cm. A, B ve P birle\u015Ftirilerek olu\u015Fturulan \xFC\xE7geni incele.`, fields: [F("AP uzunlu\u011Fu (cm)", r), F("BP uzunlu\u011Fu (cm)", r2), F("ABP \xFC\xE7geninin kenarlar\u0131na g\xF6re t\xFCr\xFC", kind === 0 ? "E\u015Fkenar" : kind === 1 ? "\u0130kizkenar" : "\xC7e\u015Fitkenar", "kind")], hint: "P iki \xE7emberin de \xFCzerindedir. AP ve BP hangi \xE7emberin yar\u0131\xE7ap\u0131d\u0131r? \xDC\xE7 uzunlu\u011Fu kar\u015F\u0131la\u015Ft\u0131r.", solution: `AP = ${r} cm ve BP = ${r2} cm: merkezden \xE7ember \xFCzerindeki P noktas\u0131na \xE7izildikleri i\xE7in yar\u0131\xE7aplard\u0131r. AB = ${d} cm. ${kind === 0 ? "\xDC\xE7 kenar e\u015Fit: e\u015Fkenar." : kind === 1 ? "Yaln\u0131z iki kenar e\u015Fit: ikizkenar." : "\xDC\xE7 kenar\u0131n uzunlu\u011Fu farkl\u0131: \xE7e\u015Fitkenar."}`, diagram: { type: "circles", r1: r, r2, d } },
+      { id: "reading", lesson: "number", title: "Say\u0131y\u0131 oku", prompt: `Bir bilim \u015Fenli\u011Finin \xE7evrimi\xE7i sayac\u0131 ${big.toLocaleString("tr-TR")} ziyaret g\xF6steriyor. Say\u0131n\u0131n okunu\u015Funu ve milyonlar b\xF6l\xFC\u011F\xFCn\xFC yaz.`, fields: [F("Say\u0131n\u0131n okunu\u015Fu (yaz\u0131yla)", readNumber(big), "text"), F("Milyonlar b\xF6l\xFC\u011F\xFCndeki say\u0131", Math.floor(big / 1e6))], hint: "Sa\u011Fdan \xFC\xE7er rakam ay\u0131r: birler, binler, milyonlar. Her b\xF6l\xFC\u011F\xFC okuyup b\xF6l\xFCk ad\u0131n\u0131 ekle.", solution: `${big.toLocaleString("tr-TR")} = ${readNumber(big)}. Milyonlar b\xF6l\xFC\u011F\xFC ${Math.floor(big / 1e6)}; binler b\xF6l\xFC\u011F\xFC ${Math.floor(big / 1e3) % 1e3}; birler b\xF6l\xFC\u011F\xFC ${big % 1e3}.`, numbers: [big] },
+      { id: "writing", lesson: "number", title: "Yaz ve basamak de\u011Ferini bul", prompt: `\u201C${readNumber(written)}\u201D say\u0131s\u0131n\u0131 rakamlarla yaz. Sonra ${places[place]} basama\u011F\u0131ndaki rakam\u0131 ve o rakam\u0131n basamak de\u011Ferini bul.`, fields: [F("Say\u0131n\u0131n rakamlarla yaz\u0131l\u0131\u015F\u0131", written), F(`${places[place]} basama\u011F\u0131ndaki rakam`, digit), F("Bu rakam\u0131n basamak de\u011Feri", digit * 10 ** place)], hint: "\xD6nce milyonlar, binler ve birler b\xF6l\xFCklerini \xFC\xE7er rakamla yerle\u015Ftir. Basamak de\u011Feri, rakam \xD7 basama\u011F\u0131n de\u011Feridir.", solution: `Say\u0131 ${written.toLocaleString("tr-TR")}. ${places[place]} basama\u011F\u0131ndaki rakam ${digit}. Basamak de\u011Feri ${digit} \xD7 ${10 ** place} = ${(digit * 10 ** place).toLocaleString("tr-TR")}. Rakam 0 ise basamak de\u011Feri de 0'd\u0131r.`, numbers: [written, place] },
+      { id: "packs", lesson: "budget", title: "Kitaplar\u0131 paketle", prompt: `Bir k\xFCt\xFCphaneye ${boxes} kutu kitap geliyor. Her kutuda ${per} kitap var. ${sold} kitap s\u0131n\u0131flara da\u011F\u0131t\u0131l\u0131yor. Kalan kitaplar ${pack}'\u015Ferli paketlere konulacak. Yaln\u0131z tam dolu paketleri say.`, fields: [F("Da\u011F\u0131t\u0131m sonras\u0131 kalan kitap say\u0131s\u0131", remain), F("Tam dolu paket say\u0131s\u0131", full), F("Paket d\u0131\u015F\u0131nda kalan kitap say\u0131s\u0131", left)], hint: "\xD6nce kutu say\u0131s\u0131 \xD7 kutudaki kitap say\u0131s\u0131. Da\u011F\u0131t\u0131lanlar\u0131 \xE7\u0131kar. Kalan\u0131 paket b\xFCy\xFCkl\xFC\u011F\xFCne b\xF6l; b\xF6l\xFCm ve kalan\u0131 ay\u0131r.", solution: `${boxes} \xD7 ${per} = ${boxes * per} kitap. ${boxes * per} \u2212 ${sold} = ${remain} kitap kal\u0131r. ${remain} = ${pack} \xD7 ${full} + ${left}. ${full} tam paket, ${left} artan kitap. Kontrol: kalan ${pack}'ten k\xFC\xE7\xFCkt\xFCr.`, numbers: [boxes, per, sold, pack] },
+      { id: "hall", lesson: "budget", title: "\u015Eenlik salonu", prompt: `Bir salonda ${rows} s\u0131ra, her s\u0131rada ${seats} koltuk var. \xDC\xE7 gruptan s\u0131ras\u0131yla ${groups[0]}, ${groups[1]} ve ${groups[2]} \xF6\u011Frenci geliyor. Her \xF6\u011Frenci i\xE7in ${price} TL'lik bilet al\u0131nacak.`, fields: [F("Bo\u015F kalan koltuk say\u0131s\u0131", empty), F("\xD6\u011Frencilerin toplam bilet \xFCcreti (TL)", visitors * price)], hint: "Koltuk kapasitesini \xE7arparak, \xF6\u011Frenci say\u0131s\u0131n\u0131 toplayarak bul. Bo\u015F koltuk i\xE7in \xE7\u0131karma; bilet tutar\u0131 i\xE7in \xE7arpma yap.", solution: `Kapasite: ${rows} \xD7 ${seats} = ${capacity}. \xD6\u011Frenci: ${groups.join(" + ")} = ${visitors}. Bo\u015F koltuk: ${capacity} \u2212 ${visitors} = ${empty}. Biletler: ${visitors} \xD7 ${price} = ${visitors * price} TL.`, numbers: [rows, seats, ...groups, price] }
+    ];
+  }
+  function normalized(text) {
+    return String(text || "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9]/g, "");
+  }
+  function validInput(value, f) {
+    if (!value.trim()) return false;
+    if (f.type !== "number") return true;
+    const s = value.trim();
+    return /^\d+$/.test(s) || /^\d{1,3}([. ]\d{3})+$/.test(s);
+  }
+  function fieldCorrect(value, f) {
+    if (!validInput(value, f)) return false;
+    if (f.type === "number") return Number(value.replace(/[. ]/g, "")) === Number(f.expected);
+    return [f.expected, ...f.aliases || []].some((x) => normalized(x) === normalized(value));
+  }
+  function grade(q, answers) {
+    return q.fields.map((f, i) => fieldCorrect(answers?.[i] || "", f));
+  }
+  function isExamRecord(r) {
+    return r?.kind === "exam-session" && r.version === EXAM_VERSION && Array.isArray(r.questions) && r.questions.length > 0 && r.questions.length <= 6 && (r.mode === "exam" ? r.questions.length === 6 && r.questions.map((q) => q.id).join(",") === "polygon,circles,reading,writing,packs,hall" : r.questions.length === 1) && r.questions.every((q) => typeof q.id === "string" && typeof q.title === "string" && typeof q.prompt === "string" && typeof q.solution === "string" && typeof q.hint === "string" && OUTCOMES.some((o) => o.id === q?.lesson) && Array.isArray(q.fields) && q.fields.length > 0 && q.fields.every((f) => typeof f.label === "string" && typeof f.expected === "string")) && Array.isArray(r.answers) && r.answers.length === r.questions.length && r.answers.every((a, i) => Array.isArray(a) && a.length === r.questions[i].fields.length && a.every((v) => typeof v === "string")) && Array.isArray(r.explanations) && r.explanations.length === r.questions.length && r.explanations.every((v) => typeof v === "string") && Array.isArray(r.hints) && r.hints.length === r.questions.length && r.hints.every((v) => typeof v === "boolean") && Array.isArray(r.checks) && r.checks.length === r.questions.length && r.checks.every((v, i) => v === null || Array.isArray(v) && v.length === r.questions[i].fields.length && v.every((b) => typeof b === "boolean")) && Number.isInteger(r.index) && r.index >= 0 && r.index < r.questions.length && ["exam", "practice"].includes(r.mode);
+  }
+  function storedSession(s) {
+    const { questions, ...rest } = s;
+    return { ...rest, questionIds: questions.map((q) => q.id) };
+  }
+  function readSession(r) {
+    if (isExamRecord(r)) return r;
+    if (r?.kind !== "exam-session" || r.version !== EXAM_VERSION || !Number.isInteger(r.seed) || !Array.isArray(r.questionIds) || r.questionIds.length < 1 || r.questionIds.length > 6 || new Set(r.questionIds).size !== r.questionIds.length) return null;
+    const all = makeQuestions(r.seed), questions = r.questionIds.map((id) => all.find((q) => q.id === id));
+    const full = { ...r, questions };
+    return isExamRecord(full) ? full : null;
+  }
+  function examRecords(records) {
+    return (records || []).map(readSession).filter((r) => !!r);
+  }
+  function newSession(mode, lesson = "polygon", seed = Date.now() >>> 0) {
+    const all = makeQuestions(seed), rand = generator(seed + 17), pick = all.filter((q) => q.lesson === lesson), questions = mode === "exam" ? all : [pick[rand(0, pick.length - 1)]];
+    return { kind: "exam-session", version: EXAM_VERSION, id: `exam-${Date.now()}-${seed}`, lesson: questions[0].lesson, name: mode === "exam" ? "Senaryo 4 \xB7 6 soruluk deneme" : `Al\u0131\u015Ft\u0131rma \xB7 ${OUTCOMES.find((o) => o.id === lesson)?.name}`, at: (/* @__PURE__ */ new Date()).toISOString(), result: mode === "exam" ? "Deneme s\xFCr\xFCyor" : "Al\u0131\u015Ft\u0131rma s\xFCr\xFCyor", note: "", mode, seed, index: 0, questions, answers: questions.map((q) => q.fields.map(() => "")), explanations: questions.map(() => ""), hints: questions.map(() => false), checks: questions.map(() => null), finished: false };
+  }
+
+  // apps/matematkKaf3d/src/Exam.tsx
+  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
+  function QuestionDiagram({ q, diagonals = false }) {
+    const d = q.diagram;
+    if (!d) return null;
+    if (d.type === "polygon") {
+      const n = d.n || 5, pts = Array.from({ length: n }, (_, i) => ({ x: 180 + 110 * Math.cos(-Math.PI / 2 + i * 2 * Math.PI / n), y: 155 + 110 * Math.sin(-Math.PI / 2 + i * 2 * Math.PI / n) }));
+      return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { role: "img", "aria-label": `${n} kenarl\u0131 \xE7okgen, k\xF6\u015Feler s\u0131rayla A'dan ba\u015Flayarak adland\u0131r\u0131lm\u0131\u015Ft\u0131r`, viewBox: "0 0 360 310", style: { width: "100%", maxHeight: 300 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("polygon", { points: pts.map((p) => `${p.x},${p.y}`).join(" "), fill: THEME.bg, stroke: THEME.accent, strokeWidth: "3" }),
+        diagonals && pts.slice(2, -1).map((p, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("line", { x1: pts[0].x, y1: pts[0].y, x2: p.x, y2: p.y, stroke: THEME.success, strokeWidth: "2", strokeDasharray: "5 4" }, i)),
+        pts.map((p, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: p.x, cy: p.y, r: "4", fill: THEME.text }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("text", { x: 180 + (p.x - 180) * 1.19, y: 155 + (p.y - 155) * 1.19 + 6, textAnchor: "middle", fill: THEME.text, fontSize: "19", children: String.fromCharCode(65 + i) })
+        ] }, i))
+      ] });
+    }
+    const r1 = d.r1 || 5, r2 = d.r2 || 5, dist = d.d || 7, x = (r1 * r1 - r2 * r2 + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, r1 * r1 - x * x)), left = Math.min(-r1, dist - r2), right = Math.max(r1, dist + r2), scale = Math.min(270 / (right - left), 100 / Math.max(r1, r2)), ax = 45 - left * scale, bx = ax + dist * scale, px = ax + x * scale, py = 155 - h * scale, qy = 155 + h * scale;
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { viewBox: "0 0 360 310", role: "img", "aria-label": "A ve B merkezli iki \xE7ember P ve Q'da kesi\u015Fir; A B P noktalar\u0131 \xFC\xE7gen olu\u015Fturur", style: { width: "100%", maxHeight: 310 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: ax, cy: "155", r: r1 * scale, fill: "none", stroke: THEME.accent, strokeWidth: "2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: bx, cy: "155", r: r2 * scale, fill: "none", stroke: THEME.success, strokeWidth: "2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("polygon", { points: `${ax},155 ${bx},155 ${px},${py}`, fill: THEME.bg, fillOpacity: ".7", stroke: THEME.text, strokeWidth: "2.5" }),
+      [[ax, 155, "A"], [bx, 155, "B"], [px, py, "P"], [px, qy, "Q"]].map(([x2, y, l]) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: Number(x2), cy: Number(y), r: "4", fill: THEME.text }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("text", { x: Number(x2), y: Number(y) + (l === "P" ? -10 : 24), textAnchor: "middle", fontSize: "19", fill: THEME.text, children: l })
+      ] }, l))
+    ] });
+  }
+  function Learn({ topic, onPractice }) {
+    const [n, setN] = (0, import_react19.useState)(5), [r1, setR1] = (0, import_react19.useState)(5), [r2, setR2] = (0, import_react19.useState)(5), [d, setD] = (0, import_react19.useState)(7), [num, setNum] = (0, import_react19.useState)(36205408);
+    const example = makeQuestions(20270101).find((q) => q.lesson === topic);
+    const valid = d > Math.abs(r1 - r2) && d < r1 + r2;
+    const texts = { polygon: "Bir \xE7okgende kenar say\u0131s\u0131 ile k\xF6\u015Fe say\u0131s\u0131 e\u015Fittir. Kenarlar kom\u015Fu k\xF6\u015Feleri, k\xF6\u015Fegenler kom\u015Fu olmayan k\xF6\u015Feleri birle\u015Ftirir. E\u015Fit kenarl\u0131 bir \xE7izim her \xE7okgenin d\xFCzg\xFCn oldu\u011Fu anlam\u0131na gelmez.", construct: "P iki \xE7emberin \xFCzerinde oldu\u011Fundan AP, A \xE7emberinin; BP, B \xE7emberinin yar\u0131\xE7ap\u0131d\u0131r. AP, BP ve AB uzunluklar\u0131n\u0131 kar\u015F\u0131la\u015Ft\u0131r: \xFC\xE7\xFC e\u015Fitse e\u015Fkenar, yaln\u0131z ikisi e\u015Fitse ikizkenar, hepsi farkl\u0131ysa \xE7e\u015Fitkenar.", number: "Sa\u011Fdan \xFC\xE7er rakam ay\u0131r: birler, binler, milyonlar. S\u0131f\u0131r olan b\xF6l\xFC\u011F\xFC okumazs\u0131n ama yazarken yerini korursun. Rakam tek ba\u015F\u0131na 0\u20139 aras\u0131ndad\u0131r; basamak de\u011Feri bulundu\u011Fu yere g\xF6re de\u011Fi\u015Fir.", budget: "1. Verilenleri ve isteneni belirle. 2. \u0130\u015Flemleri s\u0131rayla kur. 3. Her ara sonucun neyi anlatt\u0131\u011F\u0131n\u0131 yaz. 4. Sonucu ters i\u015Flemle kontrol et. B\xF6lmede tam paket veya gereken ara\xE7 say\u0131s\u0131 istenmesine g\xF6re kalan\u0131 yorumla." };
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Card, { title: "1 \xB7 K\u0131sa konu anlat\u0131m\u0131", "data-coachmark-step": "lesson", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: texts[topic] }),
+      topic === "polygon" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TouchSlider, { label: "Kenar say\u0131s\u0131", value: n, min: 4, max: 8, step: 1, onChange: setN }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QuestionDiagram, { q: { ...example, diagram: { type: "polygon", n } }, diagonals: true }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Banner, { variant: "info", children: [
+          n,
+          " kenar, ",
+          n,
+          " k\xF6\u015Fe. A'dan ",
+          n - 3,
+          " k\xF6\u015Fegen: A'n\u0131n kendisini ve iki kom\u015Fusunu sayma. Kesikli \xE7izgiler k\xF6\u015Fegenlerdir."
+        ] })
+      ] }),
+      topic === "construct" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TouchSlider, { label: "A \xE7emberinin yar\u0131\xE7ap\u0131 (cm)", value: r1, min: 3, max: 9, step: 1, onChange: setR1 }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TouchSlider, { label: "B \xE7emberinin yar\u0131\xE7ap\u0131 (cm)", value: r2, min: 3, max: 9, step: 1, onChange: setR2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TouchSlider, { label: "Merkezler aras\u0131 AB (cm)", value: d, min: 1, max: 15, step: 1, onChange: setD }),
+        valid ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QuestionDiagram, { q: { ...example, diagram: { type: "circles", r1, r2, d } } }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Banner, { variant: "info", children: [
+            "AP = ",
+            r1,
+            ", BP = ",
+            r2,
+            ", AB = ",
+            d,
+            " cm. \xDC\xE7gen ",
+            triangle(r1, r2, d).kind.toLocaleLowerCase("tr-TR"),
+            ". Neden? \xDC\xE7 uzunlu\u011Fu kar\u015F\u0131la\u015Ft\u0131r."
+          ] })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Banner, { variant: "warning", children: [
+          "Bu de\u011Ferlerle iki ayr\u0131 kesi\u015Fim noktas\u0131 olu\u015Fmaz. |",
+          r1,
+          " \u2212 ",
+          r2,
+          "| < AB < ",
+          r1 + r2,
+          " olacak \u015Fekilde AB'yi de\u011Fi\u015Ftir. E\u015Fitlikte \xE7emberler te\u011Fettir veya \xE7ak\u0131\u015F\u0131kt\u0131r; bu deneyin \xFC\xE7geni olu\u015Fmaz."
+        ] })
+      ] }),
+      topic === "number" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NumberInput, { label: "Okumak istedi\u011Fin do\u011Fal say\u0131", value: num, min: 0, max: 999999999, step: 1, onChange: (v) => setNum(Math.floor(Math.max(0, Math.min(999999999, v)))) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("strong", { children: num.toLocaleString("tr-TR") }),
+          " \u2192 ",
+          readNumber(num)
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(StatGrid, { columns: 3, stats: [{ label: "Milyonlar", value: Math.floor(num / 1e6) }, { label: "Binler", value: Math.floor(num / 1e3) % 1e3 }, { label: "Birler", value: num % 1e3 }] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: "\xD6rnek: 36 205 408 say\u0131s\u0131ndaki 2, y\xFCz binler basama\u011F\u0131ndad\u0131r. Rakam\u0131 2; basamak de\u011Feri 200 000." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("details", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("summary", { children: "Bir \xF6zg\xFCn \xF6rne\u011Fi ad\u0131m ad\u0131m g\xF6r" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: example.prompt }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: example.solution })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: "\xC7izimler \u015Fematiktir; ekrandan cetvelle \xF6l\xE7me. \u015Eimdi yeni say\u0131larla kendin deneyebilirsin." }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RunButton, { onClick: onPractice, phase: "idle", elapsedSeconds: 0, children: "Bu konuda al\u0131\u015Ft\u0131rma yap" })
+    ] });
+  }
+  function ExamWorkspace({ p, setParams, setStage, cloudReady = true }) {
+    const [topic, setTopic] = (0, import_react19.useState)("polygon"), [view, setView] = (0, import_react19.useState)("home"), [message, setMessage] = (0, import_react19.useState)("");
+    const sessions = examRecords(p.records), last = sessions.at(-1), active = last;
+    const requestedMode = (0, import_react19.useRef)("exam");
+    const start = useRun(async () => {
+      const mode = requestedMode.current;
+      if (!cloudReady) {
+        setMessage("Ba\u011Fl\u0131 g\xFCncen y\xFCkleniyor. Ba\u015Flamadan \xF6nce biraz bekle.");
+        return;
+      }
+      if (active && !active.finished && !window.confirm("\xD6nceki \xE7al\u0131\u015Fman g\xFCncede kalacak. Yeni bir \xE7al\u0131\u015Fma ba\u015Flat\u0131ls\u0131n m\u0131?")) return;
+      const s = newSession(mode, topic);
+      setParams({ records: [...p.records, storedSession(s)].slice(-200), lesson: s.lesson, answer: "" });
+      setView("work");
+      setStage(mode === "exam" ? 2 : 1);
+      setMessage("");
+    });
+    function startRequested(mode) {
+      requestedMode.current = mode;
+      return start();
+    }
+    (0, import_react19.useEffect)(() => {
+      if (p.tab === "lab") setView(active ? "work" : "home");
+      else if (p.tab === "campus") setView("home");
+    }, [p.tab]);
+    (0, import_react19.useEffect)(() => {
+      if (active && view === "work") setStage(active.mode === "exam" ? 2 : 1);
+    }, [active?.id, view]);
+    (0, import_react19.useEffect)(() => {
+      const q2 = active?.questions[active.index];
+      if (!q2) return;
+      document.querySelectorAll(".exam-field").forEach((box, i) => {
+        const input = box.querySelector("input");
+        if (input) {
+          input.setAttribute("inputmode", q2.fields[i]?.type === "number" ? "numeric" : "text");
+          input.setAttribute("autocomplete", "off");
+        }
+      });
+    }, [active?.id, active?.index, view]);
+    function save(s) {
+      setParams({ records: p.records.map((r) => r.id === s.id ? storedSession(s) : r), lesson: s.questions[s.index].lesson, answer: (s.answers[s.index] || []).join(" / ").slice(0, 32) });
+    }
+    function changeAnswer(i, value) {
+      if (!active || active.finished) return;
+      const answers = active.answers.map((a) => a.slice());
+      answers[active.index][i] = value.slice(0, 200);
+      const checks2 = active.checks.slice();
+      checks2[active.index] = null;
+      save({ ...active, answers, checks: checks2 });
+      setMessage("");
+    }
+    function changeNote(value) {
+      if (!active || active.finished) return;
+      const explanations = active.explanations.slice();
+      explanations[active.index] = value.slice(0, 2e3);
+      save({ ...active, explanations });
+    }
+    function addAttempt(s, i, checks2) {
+      const q2 = s.questions[i];
+      return { lesson: q2.lesson, name: `${s.mode === "exam" ? "Senaryo 4" : "Al\u0131\u015Ft\u0131rma"} \xB7 ${q2.title}`, at: (/* @__PURE__ */ new Date()).toISOString(), answer: s.answers[i].join(" / ").slice(0, 200), expected: q2.fields.map((f) => f.expected).join(" / "), correct: checks2.every(Boolean), valid: true, hint: s.hints[i], resultShown: false, examId: s.id, outcome: OUTCOMES.find((o) => o.id === q2.lesson)?.code, question: q2.prompt, fieldAnswers: s.answers[i], fieldChecks: checks2, explanation: s.explanations[i], a: p.a, b: p.b, c: p.c, n: p.n, m: p.m, mode: p.mode };
+    }
+    function checkPractice() {
+      if (!active) return;
+      const i = active.index, q2 = active.questions[i];
+      if (!q2.fields.every((f, j) => validInput(active.answers[i][j], f))) {
+        setMessage("B\xFCt\xFCn cevap kutular\u0131n\u0131 doldur. Say\u0131 alanlar\u0131nda yaln\u0131z do\u011Fal say\u0131 kullan.");
+        return;
+      }
+      const checks2 = active.checks.slice();
+      checks2[i] = grade(q2, active.answers[i]);
+      const correct = checks2[i].every(Boolean), s = { ...active, checks: checks2, finished: correct, finishedAt: correct ? (/* @__PURE__ */ new Date()).toISOString() : void 0, result: correct ? "Al\u0131\u015Ft\u0131rma tamamland\u0131" : "Al\u0131\u015Ft\u0131rma \xB7 yeniden deneme" };
+      setParams({ records: p.records.map((r) => r.id === s.id ? storedSession(s) : r), attempts: [...p.attempts || [], addAttempt(s, i, checks2[i])].slice(-300), ...correct ? { passed: { ...p.passed, [q2.lesson]: true } } : {} });
+      setMessage("");
+    }
+    function finishExam() {
+      if (!active) return;
+      const blank = active.questions.filter((q2, i) => q2.fields.some((f, j) => !validInput(active.answers[i]?.[j] || "", f))).length;
+      if (blank && !window.confirm(`${blank} soruda bo\u015F veya ge\xE7ersiz cevap var. Bunlar do\u011Fru say\u0131lmayacak. Denemeyi bitirmek istiyor musun?`)) return;
+      const checks2 = active.questions.map((q2, i) => grade(q2, active.answers[i])), count = checks2.filter((c) => c.every(Boolean)).length, s = { ...active, checks: checks2, finished: true, finishedAt: (/* @__PURE__ */ new Date()).toISOString(), result: `Senaryo 4 denemesi \xB7 ${count}/6 tam do\u011Fru soru`, note: "Bu otomatik kontrol ger\xE7ek yaz\u0131l\u0131 notu de\u011Fildir. A\xE7\u0131klamalar yeti\u015Fkin incelemesi gerektirir." };
+      const passed = { ...p.passed };
+      s.questions.forEach((q2, i) => {
+        if (checks2[i].every(Boolean)) passed[q2.lesson] = true;
+      });
+      setParams({ records: p.records.map((r) => r.id === s.id ? storedSession(s) : r), passed, attempts: [...p.attempts || [], ...s.questions.map((_, i) => addAttempt(s, i, checks2[i]))].slice(-300) });
+      setMessage("");
+    }
+    const q = active?.questions[active.index], checks = active?.checks[active.index];
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      view === "home" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Card, { title: "Yaz\u0131l\u0131ya birlikte haz\u0131rlanal\u0131m", "data-coachmark-step": "plan", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Pill, { variant: "accent", children: "5. s\u0131n\u0131f \xB7 1. d\xF6nem 2. yaz\u0131l\u0131 \xB7 Senaryo 4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { children: "4 konu, 6 soru. Kendi h\u0131z\u0131nda \xE7al\u0131\u015F \u{1F331}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: "\xD6nce k\u0131sa anlat\u0131m, sonra al\u0131\u015Ft\u0131rma. Haz\u0131r oldu\u011Funda 6 soruluk deneme yap. S\xFCre yar\u0131\u015F\u0131 ve ceza yok." }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "math-list", children: OUTCOMES.map((o) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Card, { title: `${o.count} soru \xB7 ${o.name}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: o.tip }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: o.code }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+            setTopic(o.id);
+            setView("learn");
+            setStage(0);
+          }, children: "Bu konuyu \xE7al\u0131\u015F" })
+        ] }, o.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "math-primary-action", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RunButton, { onClick: () => startRequested("exam"), phase: start.running ? "running" : "idle", elapsedSeconds: 0, children: "6 soruluk denemeye ba\u015Fla" }) }),
+        active && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+          setView("work");
+          setStage(active.mode === "exam" ? 2 : 1);
+        }, children: active.finished ? "Son \xE7al\u0131\u015Fmam\u0131 incele" : "Kald\u0131\u011F\u0131m \xE7al\u0131\u015Fmaya devam et" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Banner, { variant: "info", children: "Yaln\u0131z g\xF6nderilen da\u011F\u0131l\u0131m: 1 \xE7okgen + 1 \xE7emberlerle \xFC\xE7gen + 2 \xE7ok basamakl\u0131 say\u0131 + 2 ya\u015Fam problemi. Alan, ayr\u0131 \xE7evre sorular\u0131, a\xE7\u0131 \xF6l\xE7me ve di\u011Fer eski istasyonlar bu haz\u0131rl\u0131\u011Fa dahil de\u011Fil. Sorular \xF6zg\xFCnd\xFCr; ger\xE7ek yaz\u0131l\u0131 sorular\u0131n\u0131 bildi\u011Fimiz anlam\u0131na gelmez." })
+      ] }) }),
+      view === "learn" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Select, { label: "\xC7al\u0131\u015Faca\u011F\u0131m konu", value: topic, onChange: setTopic, options: OUTCOMES.map((o) => ({ value: o.id, label: o.name })) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Learn, { topic, onPractice: () => startRequested("practice") }, topic),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+          setView("home");
+          setStage(0);
+        }, children: "\xC7al\u0131\u015Fma plan\u0131na d\xF6n" })
+      ] }),
+      view === "work" && active && q && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Card, { title: active.mode === "exam" ? `Deneme \xB7 Soru ${active.index + 1}/6` : "2 \xB7 Kendin dene", "data-coachmark-step": "question", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Pill, { variant: "accent", children: OUTCOMES.find((o) => o.id === q.lesson)?.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { children: q.title }),
+        active.mode === "exam" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("progress", { max: 6, value: active.questions.filter((q2, i) => q2.fields.every((f, j) => validInput(active.answers[i]?.[j] || "", f))).length, "aria-label": "Cevap kutular\u0131 tamamlanan sorular" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "math-row", children: active.questions.map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { size: "sm", variant: i === active.index ? "primary" : "secondary", "aria-label": `Soru ${i + 1}`, onClick: () => save({ ...active, index: i }), children: i + 1 }, i)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: "Alt maddeler ayn\u0131 sorunun par\xE7alar\u0131d\u0131r; toplam 6 soru. Deneme bitene kadar ipucu ve \xE7\xF6z\xFCm a\xE7\u0131lmaz." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: q.prompt }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QuestionDiagram, { q }),
+        q.fields.map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "exam-field", children: active.finished ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("strong", { children: [
+            f.label,
+            ":"
+          ] }),
+          " ",
+          active.answers[active.index]?.[i] || "Bo\u015F",
+          " ",
+          checks?.[i] ? "\u2713" : "\u21BB"
+        ] }) : f.type === "kind" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Select, { label: f.label, value: active.answers[active.index]?.[i] || "", onChange: (v) => changeAnswer(i, v), options: [{ value: "", label: "Kenar uzunluklar\u0131n\u0131 kar\u015F\u0131la\u015Ft\u0131r\u0131p se\xE7" }, ...["E\u015Fkenar", "\u0130kizkenar", "\xC7e\u015Fitkenar"].map((value) => ({ value, label: value }))] }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TextInput, { label: f.label, hint: f.type === "number" ? "Rakamlarla yaz; birim ekleme." : "Kendi s\xF6zc\xFCklerinle de\u011Fil, istenen ad\u0131 veya say\u0131n\u0131n tam okunu\u015Funu yaz.", value: active.answers[active.index]?.[i] || "", onChange: (v) => changeAnswer(i, v), inputMode: f.type === "number" ? "numeric" : "text" }) }, `${q.id}-${i}`)),
+        !active.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Textarea, { label: "Nas\u0131l d\xFC\u015F\xFCnd\xFCm? (iste\u011Fe ba\u011Fl\u0131)", value: active.explanations[active.index] || "", onChange: changeNote, rows: 3 }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: "A\xE7\u0131klaman otomatik notlanmaz; ebeveyninle birlikte inceleyebilirsin. Cevaplar\u0131n cihaz g\xFCncesine yaz\u0131l\u0131r; \xE7evrimi\xE7i aktar\u0131m ayr\u0131 olabilir." }),
+        active.mode === "practice" && !active.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { onClick: checkPractice, children: "Cevaplar\u0131m\u0131 kontrol et" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+            const hints = active.hints.slice();
+            hints[active.index] = true;
+            save({ ...active, hints });
+          }, children: "Bir ipucu isterim" }),
+          active.hints[active.index] && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Banner, { variant: "info", children: q.hint })
+        ] }),
+        checks && !active.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Banner, { variant: "warning", children: [
+          checks.filter(Boolean).length,
+          "/",
+          checks.length,
+          " cevap do\u011Fru. ",
+          q.fields.filter((_, i) => !checks[i]).map((f) => f.label).join(", "),
+          " i\xE7in bir kez daha d\xFC\u015F\xFCn. \xC7\xF6z\xFCm\xFC g\xF6rmek istersen \xF6nce ipucuyla dene."
+        ] }),
+        active.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Banner, { variant: checks?.every(Boolean) ? "success" : "info", children: [
+            checks?.every(Boolean) ? "Bu sorunun b\xFCt\xFCn cevaplar\u0131n\u0131 do\u011Fru buldun!" : "Bu soruyu \xE7\xF6z\xFCmle birlikte yeniden \xE7al\u0131\u015Fabilirsin.",
+            " ",
+            q.fields.map((f, i) => `${f.label}: ${f.expected}`).join(" \xB7 ")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("details", { open: true, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("summary", { children: "3 \xB7 \xC7\xF6z\xFCm\xFC ve gerek\xE7eyi incele" }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: q.solution }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+              "Benim a\xE7\u0131klamam: ",
+              active.explanations[active.index] || "Yaz\u0131lmad\u0131."
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "math-row", children: [
+          active.index > 0 && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => save({ ...active, index: active.index - 1 }), children: "\xD6nceki soru" }),
+          active.index < active.questions.length - 1 && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { onClick: () => save({ ...active, index: active.index + 1 }), children: "Sonraki soru" }),
+          active.mode === "exam" && !active.finished && active.index === 5 && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { onClick: finishExam, children: "Denemeyi bitir ve incele" })
+        ] }),
+        active.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ExamResult, { s: active }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RunButton, { onClick: () => startRequested(active.mode), phase: start.running ? "running" : "idle", elapsedSeconds: 0, children: active.mode === "exam" ? "Yeni 6 soruluk deneme" : "Yeni al\u0131\u015Ft\u0131rma" }),
+          active.mode === "exam" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+            setTopic(q.lesson);
+            setView("learn");
+            setStage(0);
+          }, children: "Bu konuyu yeniden \xE7al\u0131\u015F" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", onClick: () => {
+          setView("home");
+          setStage(0);
+        }, children: "\xC7al\u0131\u015Fma plan\u0131na d\xF6n \xB7 kay\u0131tlar\u0131m kals\u0131n" })
+      ] }) }),
+      message && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Banner, { variant: "warning", onDismiss: () => setMessage(""), children: message })
+    ] });
+  }
+  function ExamResult({ s }) {
+    if (!s.finished) return null;
+    const full = s.checks.filter((c) => c?.every(Boolean)).length, fields = s.checks.flatMap((c) => c || []);
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(StatGrid, { columns: 2, stats: [{ label: "Tam do\u011Fru soru", value: `${full}/${s.questions.length}` }, { label: "Do\u011Fru alt cevap", value: `${fields.filter(Boolean).length}/${fields.length}` }] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: "Bu sonu\xE7 ger\xE7ek yaz\u0131l\u0131 notu veya kazan\u0131m ustal\u0131\u011F\u0131 de\u011Fildir. Alt cevaplar\u0131n puan a\u011F\u0131rl\u0131klar\u0131 ve a\xE7\u0131klamalar \xF6\u011Fretmenin de\u011Ferlendirmesine ba\u011Fl\u0131d\u0131r." })
+    ] });
+  }
+  function ExamSummary({ params }) {
+    const sessions = examRecords(params?.records || []), last = sessions.at(-1), attempts = (params?.attempts || []).filter((a) => a.examId);
+    if (!last) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Banner, { variant: "info", children: "Yeni Senaryo 4 \xE7al\u0131\u015Fmas\u0131 hen\xFCz yok. Eski g\xFCnl\xFCk kay\u0131tlar\u0131 korunur; telefonda g\xFCncel yay\u0131n dosyas\u0131n\u0131 a\xE7\u0131p bir \xE7al\u0131\u015Fma ba\u015Flat\u0131n." });
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Card, { title: "Senaryo 4 \xB7 ebeveyn \xF6\u011Frenme \xF6zeti", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          "Son \xE7al\u0131\u015Fma: ",
+          last.name,
+          " \xB7 ",
+          last.finished ? "Tamamland\u0131" : "S\xFCr\xFCyor",
+          " \xB7 Soru ",
+          last.index + 1,
+          "/",
+          last.questions.length
+        ] }),
+        last.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ExamResult, { s: last }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "math-small", children: "Bu b\xF6l\xFCm yaln\u0131z yeni haz\u0131rl\u0131k kay\u0131tlar\u0131n\u0131 kullan\u0131r; eski 24 istasyondaki y\u0131ld\u0131zlar\u0131 s\u0131nav ba\u015Far\u0131s\u0131 saymaz. \u0130pucuyla ve ba\u011F\u0131ms\u0131z yap\u0131lan kontroller ayr\u0131d\u0131r." }),
+        OUTCOMES.map((o) => {
+          const a = attempts.filter((a2) => a2.lesson === o.id);
+          return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("strong", { children: [
+              o.name,
+              " \xB7 yaz\u0131l\u0131da ",
+              o.count,
+              " soru"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+              a.length,
+              " kontrol \xB7 ",
+              a.filter((x) => x.correct).length,
+              " tam do\u011Fru \xB7 ipucu kullan\u0131lm\u0131\u015F ",
+              a.filter((x) => x.hint).length,
+              " \xB7 ipucusuz do\u011Fru ",
+              a.filter((x) => x.correct && !x.hint).length
+            ] })
+          ] }, o.id);
+        })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Card, { title: "Son \xE7al\u0131\u015Fman\u0131n soru ve cevaplar\u0131", children: last.questions.map((q, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("details", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("summary", { children: [
+          i + 1,
+          ". ",
+          q.title,
+          " \xB7 ",
+          last.finished ? last.checks[i]?.every(Boolean) ? "Tam do\u011Fru" : "Tekrar \xF6nerilir" : "Hen\xFCz de\u011Ferlendirilmedi"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: q.prompt }),
+        q.fields.map((f, j) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          f.label,
+          ": ",
+          last.answers[i]?.[j] || "Bo\u015F",
+          " ",
+          last.finished ? `\xB7 Beklenen: ${f.expected}` : ""
+        ] }, j)),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          "A\xE7\u0131klama: ",
+          last.explanations[i] || "Hen\xFCz yok"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
+          "\u0130pucu: ",
+          last.hints[i] ? "Kullan\u0131ld\u0131" : "Kullan\u0131lmad\u0131"
+        ] }),
+        last.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: q.solution })
+      ] }, q.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Card, { title: "Deneme ge\xE7mi\u015Fi", children: sessions.slice().reverse().map((s) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("details", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("summary", { children: [
+          s.name,
+          " \xB7 ",
+          new Date(s.at).toLocaleString("tr-TR"),
+          " \xB7 ",
+          s.finished ? s.result : "S\xFCr\xFCyor"
+        ] }),
+        s.finished && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ExamResult, { s }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: s.questions.map((q) => q.title).join(" \xB7 ") })
+      ] }, s.id)) })
+    ] });
+  }
 
   // apps/matematkKaf3d/src/firebaseRest.ts
   init_error_capture();
@@ -27208,6 +27320,7 @@ ${err.stack ?? ""}`.toLowerCase();
   }
   var statePath = (s) => `families/${s.ownerUid}/students/${s.uid}/state/current`;
   async function writeState(s, params, stage, time) {
+    if (new TextEncoder().encode(JSON.stringify(params)).length > 6e5) throw Error("G\xFCnce g\xFCvenli aktar\u0131m boyutunu a\u015F\u0131yor. JSON yede\u011Fini al\u0131n; kay\u0131tlar\u0131 silmeden ebeveyninizle yard\u0131m isteyin. Yerel kay\u0131tlar korunur.");
     return commit(s, [{ update: doc(statePath(s), { schema: 2, params, stage }), updateTransforms: [{ fieldPath: "savedAt", setToServerValue: "REQUEST_TIME" }], currentDocument: time ? { updateTime: time } : { exists: false } }]);
   }
 
@@ -27539,80 +27652,84 @@ ${err.stack ?? ""}`.toLowerCase();
         err && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Banner, { variant: "warning", children: err })
       ] }),
       remote ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StatGrid, { columns: 3, stats: [{ label: "Say\u0131sal kontrol", value: lessons.filter((l) => rp?.passed?.[l.id]).length + "/24" }, { label: "Kay\u0131tl\u0131 deneme", value: attempts.length }, { label: "Do\u011Fru deneme", value: correct }] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Card, { title: "Son \xE7al\u0131\u015Fma", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Konu: ",
-            activeLesson?.name || "Bilinmiyor",
-            " \xB7 Ad\u0131m: ",
-            ["Bak", "De\u011Fi\u015Ftir", "Cevapla"][remote.stage] || "\u2014"
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ExamSummary, { params: rp }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("summary", { children: "Eski 24 istasyon g\xF6r\xFCn\xFCm\xFC \xB7 yaz\u0131l\u0131 haz\u0131rl\u0131\u011F\u0131n\u0131n sonucu de\u011Fildir" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StatGrid, { columns: 3, stats: [{ label: "Say\u0131sal kontrol", value: lessons.filter((l) => rp?.passed?.[l.id]).length + "/24" }, { label: "Kay\u0131tl\u0131 deneme", value: attempts.length }, { label: "Do\u011Fru deneme", value: correct }] }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Card, { title: "Son \xE7al\u0131\u015Fma", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Konu: ",
+              activeLesson?.name || "Bilinmiyor",
+              " \xB7 Ad\u0131m: ",
+              ["Bak", "De\u011Fi\u015Ftir", "Cevapla"][remote.stage] || "\u2014"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Son sunucu aktar\u0131m\u0131: ",
+              new Date(remote.savedAt || remote.updateTime).toLocaleString("tr-TR")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Aktar\u0131m s\u0131ras\u0131nda yaz\u0131lm\u0131\u015F cevap: ",
+              rp?.answer || "Hen\xFCz yok"
+            ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Son sunucu aktar\u0131m\u0131: ",
-            new Date(remote.savedAt || remote.updateTime).toLocaleString("tr-TR")
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Aktar\u0131m s\u0131ras\u0131nda yaz\u0131lm\u0131\u015F cevap: ",
-            rp?.answer || "Hen\xFCz yok"
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Card, { title: "Cevap denemeleri \xB7 son 300", children: attempts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Hen\xFCz kontrol edilmi\u015F cevap yok." }) : attempts.slice().reverse().map((a, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("summary", { children: [
-            a.correct ? "\u2713" : "\u21BB",
-            " ",
-            a.name,
-            " \xB7 ",
-            new Date(a.at).toLocaleString("tr-TR")
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Cevap: ",
-            String(a.answer),
-            " \xB7 Beklenen: ",
-            String(a.expected),
-            " \xB7 ",
-            a.correct ? "Do\u011Fru" : "Yeniden deneme"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "\u0130pucu: ",
-            a.hint ? "A\xE7\u0131kt\u0131" : "Kapal\u0131yd\u0131",
-            " \xB7 Sonu\xE7 g\xF6sterimi: ",
-            a.resultShown ? "A\xE7\u0131kt\u0131" : "Kapal\u0131yd\u0131"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Parametreler: a=",
-            a.a,
-            ", b=",
-            a.b,
-            ", c=",
-            a.c,
-            ", n=",
-            a.n,
-            ", m=",
-            a.m,
-            ", se\xE7enek=",
-            a.mode
-          ] })
-        ] }, i)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Card, { title: "Deney ve a\xE7\u0131klamalar", children: lessons.map((l) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("summary", { children: [
-            rp?.passed?.[l.id] ? "\u2B50" : "\u25CB",
-            " ",
-            l.name
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "Deney say\u0131s\u0131: ",
-            (rp?.records || []).filter((r) => r.lesson === l.id).length
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            "\xD6\u011Frenci a\xE7\u0131klamas\u0131: ",
-            String(rp?.notes?.[l.id] || "Hen\xFCz yok")
-          ] }),
-          (rp?.records || []).filter((r) => r.lesson === l.id).slice(-5).map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
-            new Date(r.at).toLocaleString("tr-TR"),
-            " \xB7 ",
-            r.result
-          ] }, i))
-        ] }, l.id)) })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Card, { title: "Cevap denemeleri \xB7 son 300", children: attempts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Hen\xFCz kontrol edilmi\u015F cevap yok." }) : attempts.slice().reverse().map((a, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("summary", { children: [
+              a.correct ? "\u2713" : "\u21BB",
+              " ",
+              a.name,
+              " \xB7 ",
+              new Date(a.at).toLocaleString("tr-TR")
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Cevap: ",
+              String(a.answer),
+              " \xB7 Beklenen: ",
+              String(a.expected),
+              " \xB7 ",
+              a.correct ? "Do\u011Fru" : "Yeniden deneme"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "\u0130pucu: ",
+              a.hint ? "A\xE7\u0131kt\u0131" : "Kapal\u0131yd\u0131",
+              " \xB7 Sonu\xE7 g\xF6sterimi: ",
+              a.resultShown ? "A\xE7\u0131kt\u0131" : "Kapal\u0131yd\u0131"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Parametreler: a=",
+              a.a,
+              ", b=",
+              a.b,
+              ", c=",
+              a.c,
+              ", n=",
+              a.n,
+              ", m=",
+              a.m,
+              ", se\xE7enek=",
+              a.mode
+            ] })
+          ] }, i)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Card, { title: "Deney ve a\xE7\u0131klamalar", children: lessons.map((l) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("details", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("summary", { children: [
+              rp?.passed?.[l.id] ? "\u2B50" : "\u25CB",
+              " ",
+              l.name
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "Deney say\u0131s\u0131: ",
+              (rp?.records || []).filter((r) => r.lesson === l.id).length
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              "\xD6\u011Frenci a\xE7\u0131klamas\u0131: ",
+              String(rp?.notes?.[l.id] || "Hen\xFCz yok")
+            ] }),
+            (rp?.records || []).filter((r) => r.lesson === l.id).slice(-5).map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { children: [
+              new Date(r.at).toLocaleString("tr-TR"),
+              " \xB7 ",
+              r.result
+            ] }, i))
+          ] }, l.id)) })
+        ] })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Banner, { variant: "info", children: kid ? "Bu cihazdan hen\xFCz \xE7evrimi\xE7i \xE7al\u0131\u015Fma kayd\u0131 gelmedi." : "Ba\u011Flant\u0131 olu\u015Fturup \xE7ocu\u011Fun telefonunu e\u015Fle\u015Ftirin." })
     ] });
   }
@@ -27620,13 +27737,14 @@ ${err.stack ?? ""}`.toLowerCase();
   // apps/matematkKaf3d/src/App.tsx
   var import_jsx_runtime33 = __toESM(require_jsx_runtime());
   var standalone = !!window.MATH_STANDALONE;
-  var TOUR = [{ header: "Matematik kamp\xFCs\xFCn\xFC ke\u015Ffet", body: "24 binadan birine dokun veya konu listesinden se\xE7. Bu s\xFCr\xFCm y\xFCkledi\u011Fin 5. s\u0131n\u0131f 1. kitab\u0131n \xFC\xE7 temas\u0131na dayan\u0131r.", dataCoachmarkStep: "campus" }, { header: "Modeli sen de\u011Fi\u015Ftir", body: "Kenarlar\u0131, a\xE7\u0131lar\u0131 veya say\u0131lar\u0131 de\u011Fi\u015Ftir; sonra deneyi \xE7al\u0131\u015Ft\u0131r. Kitaptaki sorular\u0131n kopyas\u0131 de\u011Fil, \xF6zg\xFCn modeller kullan\u0131l\u0131r.", dataCoachmarkStep: "controls" }, { header: "G\xF6zle ve d\xFC\u015F\xFCn", body: "Model \u015Fematiktir. Sonu\xE7lar\u0131 a\xE7madan \xF6nce bir tahmin yap; soruyu yan\u0131tla ve a\xE7\u0131klaman\u0131 yaz.", dataCoachmarkStep: "model" }, { header: "Ke\u015Fif g\xFCnceni sakla", body: "Parametreler ve g\xF6zlemler g\xFCnceye kaydedilir. JSON yede\u011Fini indirerek ba\u015Fka oturumda geri y\xFCkleyebilirsin.", dataCoachmarkStep: "nav" }];
+  var EXAM_DEFAULTS = { ...defaults, lesson: "polygon" };
+  var TOUR = [{ header: "Yaz\u0131l\u0131n\u0131n d\xF6rt konusu", body: "Yaln\u0131z g\xF6nderilen Senaryo 4: 1 \xE7okgen, 1 \xE7emberle \xFC\xE7gen, 2 say\u0131, 2 ya\u015Fam problemi.", dataCoachmarkStep: "plan" }, { header: "Kendi h\u0131z\u0131nda \xE7al\u0131\u015F", body: "K\u0131sa konu anlat\u0131m\u0131n\u0131 incele, modeli de\u011Fi\u015Ftir, \xF6zg\xFCn al\u0131\u015Ft\u0131rmalar\u0131 \xE7\xF6z. Denemede ipucu ve \xE7\xF6z\xFCm bitirince a\xE7\u0131l\u0131r.", dataCoachmarkStep: "question" }, { header: "G\xFCncen ve ebeveyn takibi", body: "Denemeler ve cevaplar ayn\u0131 g\xFCncede tutulur. E\u015Fle\u015Fmi\u015F telefon mevcut Firebase ba\u011Flant\u0131s\u0131n\u0131 kullan\u0131r.", dataCoachmarkStep: "nav" }];
   function useLocal() {
     const [params, update] = (0, import_react21.useState)(() => {
       try {
-        return { ...defaults, ...JSON.parse(localStorage.getItem("math-kasifi-v1") || "{}") };
+        return { ...EXAM_DEFAULTS, ...JSON.parse(localStorage.getItem("math-kasifi-v1") || "{}") };
       } catch {
-        return defaults;
+        return EXAM_DEFAULTS;
       }
     });
     const [status, setStatus] = (0, import_react21.useState)("Kay\u0131t bu cihazda tutulur.");
@@ -27640,350 +27758,128 @@ ${err.stack ?? ""}`.toLowerCase();
     return { params, setParams: (v) => update((p) => ({ ...p, ...v })), loading: false, status };
   }
   function App() {
-    const state = standalone ? useLocal() : useAppState({ defaults });
-    if (state.loading) return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { children: "Matematik kamp\xFCs\xFC haz\u0131rlan\u0131yor\u2026" });
+    const state = standalone ? useLocal() : useAppState({ defaults: EXAM_DEFAULTS });
+    if (state.loading) return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { children: "Yaz\u0131l\u0131 haz\u0131rl\u0131\u011F\u0131n a\xE7\u0131l\u0131yor\u2026" });
     return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Content, { state });
   }
   function Content({ state }) {
     const p = state.params, setParams = state.setParams;
-    const l = lessons.find((x) => x.id === p.lesson) || lessons[3], t = task(p);
-    const [playing, play] = (0, import_react21.useState)(false), [phase, setPhase] = (0, import_react21.useState)(1), [feedback, setFeedback] = (0, import_react21.useState)(""), [show, showResult] = (0, import_react21.useState)(false), [filter, setFilter] = (0, import_react21.useState)("all"), [search, setSearch] = (0, import_react21.useState)(""), [restore, setRestore] = (0, import_react21.useState)(""), [notice, setNotice] = (0, import_react21.useState)(""), [stage, setStage] = (0, import_react21.useState)(0), [hint, setHint] = (0, import_react21.useState)(false), [pad, setPad] = (0, import_react21.useState)(false), [sessionSeconds, setSessionSeconds] = (0, import_react21.useState)(0), [breakClosed, setBreakClosed] = (0, import_react21.useState)(false);
+    const [stage, setStage] = (0, import_react21.useState)(0), [restore, setRestore] = (0, import_react21.useState)(""), [notice, setNotice] = (0, import_react21.useState)(""), [seconds, setSeconds] = (0, import_react21.useState)(0), [breakClosed, setBreakClosed] = (0, import_react21.useState)(false);
     const cloud = useCloud(p, setParams, stage, standalone && location.protocol === "https:");
     (0, import_react21.useEffect)(() => {
       if (standalone && location.hash === "#parent") setParams({ tab: "parent" });
     }, []);
     (0, import_react21.useEffect)(() => {
       const timer = setInterval(() => {
-        if (!document.hidden) setSessionSeconds((s) => s + 10);
+        if (!document.hidden) setSeconds((s) => s + 10);
       }, 1e4);
       return () => clearInterval(timer);
     }, []);
-    (0, import_react21.useEffect)(() => {
-      const field2 = document.querySelector(".math-answer input");
-      field2?.setAttribute("inputmode", l.id === "lines" ? "text" : "decimal");
-      field2?.setAttribute("autocomplete", "off");
-    }, [p.tab, stage, l.id]);
-    (0, import_react21.useEffect)(() => {
-      if (!playing) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setPhase(1);
-        play(false);
-        return;
-      }
-      let start = performance.now(), last = 0, raf;
-      const frame = (now) => {
-        if (document.hidden) {
-          play(false);
-          return;
-        }
-        const elapsed = now - start;
-        if (elapsed >= 6e3) {
-          setPhase(1);
-          play(false);
-          return;
-        }
-        if (now - last >= 33) {
-          setPhase(elapsed / 6e3);
-          last = now;
-        }
-        raf = requestAnimationFrame(frame);
-      };
-      raf = requestAnimationFrame(frame);
-      return () => cancelAnimationFrame(raf);
-    }, [playing]);
-    (0, import_react21.useEffect)(() => {
-      setFeedback("");
-      setHint(false);
-      showResult(false);
-    }, [p.a, p.b, p.c, p.n, p.m, p.mode]);
     function navigate(tab) {
       setParams({ tab });
-      play(false);
-      setNotice("");
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    }
-    function changeStage(s) {
-      setStage(s);
-      play(false);
-      requestAnimationFrame(() => document.querySelector(".math-stage-nav")?.scrollIntoView({ block: "start" }));
-    }
-    const run = useRun(async () => {
-      if (!t.valid) {
-        setFeedback("Bu parametrelerle ge\xE7erli do\u011Fal say\u0131 sonucu veya \xFC\xE7gen yok. Parametreleri de\u011Fi\u015Ftir.");
-        return;
-      }
-      play(true);
-      showResult(false);
-      setParams({ records: [...p.records, { lesson: l.id, name: l.name, at: (/* @__PURE__ */ new Date()).toISOString(), a: p.a, b: p.b, c: p.c, n: p.n, m: p.m, mode: p.mode, result: t.result, note: p.notes[l.id] || "" }].slice(-200) });
-      setNotice("G\xF6zlem g\xFCnceye kaydedildi.");
-    });
-    function select(id) {
-      setParams({ ...lessonDefaults(id), tab: "lab" });
-      play(false);
-      setPhase(1);
-      setFeedback("");
-      showResult(false);
-      setNotice("");
       setStage(0);
-      setHint(false);
-      setPad(false);
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
     function download() {
-      const blob = new Blob([JSON.stringify({ version: 1, source: "MEB 5. s\u0131n\u0131f Matematik 1. Kitap", params: p }, null, 2)], { type: "application/json" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      const blob = new Blob([JSON.stringify({ version: 1, source: "5. s\u0131n\u0131f 1. d\xF6nem 2. yaz\u0131l\u0131 \xB7 Senaryo 4", params: p }, null, 2)], { type: "application/json" }), url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url;
-      a.download = "matematik-kesif-guncesi.json";
+      a.download = "matematik-yazili-guncesi.json";
       a.dataset.csaDownload = "output";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1e3);
     }
-    function check() {
-      const raw = p.answer.trim().replace(/\s/g, "").replace(",", ".");
-      if (!/^-?\d+(\.\d+)?$/.test(raw)) {
-        setFeedback("Say\u0131sal cevap yaz. Binlik ay\u0131r\u0131c\u0131 kullanma; \xF6rnek: 123456.");
-        return;
-      }
-      const correct = t.valid && Math.abs(Number(raw) - t.expected) < 1e-3;
-      setFeedback(correct ? "Harika, do\u011Fru buldun! \u{1F31F} " + t.explanation : "Hen\xFCz olmad\u0131; birlikte yeniden deneyelim. \u0130stersen ipucunu a\xE7.");
-      setParams({ attempts: [...p.attempts || [], { lesson: l.id, name: l.name, at: (/* @__PURE__ */ new Date()).toISOString(), answer: p.answer.trim().slice(0, 32), expected: t.expected, correct, valid: t.valid, hint, resultShown: show, a: p.a, b: p.b, c: p.c, n: p.n, m: p.m, mode: p.mode }].slice(-300), ...correct ? { passed: { ...p.passed, [l.id]: true } } : {} });
-    }
-    const geo = ["point", "circle", "perpendicular", "angle", "lines", "three", "pairs", "polygon", "geoquiz", "triangle", "construct"].includes(l.id), nums = l.unit === 1, rect2 = l.unit === 2;
-    let modes = [{ value: "0", label: "Do\u011Fru par\xE7as\u0131" }, { value: "1", label: "I\u015F\u0131n" }, { value: "2", label: "Do\u011Fru" }];
-    if (l.id === "circle") modes = [{ value: "0", label: "\xC7ember" }, { value: "1", label: "Daire" }];
-    if (l.id === "lines") modes = [{ value: "0", label: "Kesi\u015Fen" }, { value: "1", label: "Paralel" }, { value: "2", label: "\xC7ak\u0131\u015F\u0131k" }];
-    if (l.id === "three") modes = [{ value: "0", label: "\xDC\xE7 paralel" }, { value: "1", label: "Tek noktada kesi\u015Fim" }, { value: "2", label: "\u0130ki\u015Fer kesi\u015Fim" }, { value: "3", label: "Paraleller ve kesen" }];
-    if (l.id === "pairs") modes = [{ value: "0", label: "Ters ve kom\u015Fu a\xE7\u0131lar" }, { value: "1", label: "B\xFCt\xFCnler" }, { value: "2", label: "T\xFCmler" }];
-    if (["polygon", "geoquiz"].includes(l.id)) modes = [{ value: "0", label: "Kenar ve k\xF6\u015Feler" }, { value: "1", label: "K\xF6\u015Fegenleri g\xF6ster" }];
-    if (["operations", "numquiz"].includes(l.id)) modes = [{ value: "0", label: "Toplama" }, { value: "1", label: "\xC7\u0131karma" }, { value: "2", label: "\xC7arpma" }, { value: "3", label: "Kalanl\u0131 b\xF6lme" }];
-    if (l.id === "missing") modes = [{ value: "0", label: "Eksik toplanan" }, { value: "1", label: "Eksilen" }, { value: "2", label: "\xC7\u0131kan" }];
-    const content = /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-wrap", "data-stage": stage, "data-tab": p.tab, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("style", { children: `.math-wrap{display:flex;flex-direction:column;gap:14px;color:${THEME.text};line-height:1.6;font-size:16px;padding-bottom:100px}.math-wrap *{box-sizing:border-box;min-width:0}.math-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.math-grid{display:grid;grid-template-columns:1fr;gap:16px}.math-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.math-wrap button{min-height:50px;white-space:normal;touch-action:manipulation;font-size:16px}.math-hero{padding:18px;border:1px solid ${THEME.border};border-radius:18px;background:${THEME.card}}.math-hero h2{font-size:clamp(22px,4vw,30px);margin:0 0 8px}.math-small{font-size:14px;color:${THEME.muted}}.math-wrap svg{display:block}.math-wrap input,.math-wrap textarea,.math-wrap select{max-width:100%;font-size:16px!important}.math-wrap input:not([type=range]),.math-wrap select{min-height:50px}.math-wrap input[type=range]{min-height:44px;touch-action:pan-y}.math-wrap progress{width:100%;accent-color:${THEME.success}}.math-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px max(8px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:${THEME.card};border-top:1px solid ${THEME.border};box-shadow:0 -4px 18px #0000000d}.math-nav button{font-size:14px!important;min-height:54px}.math-stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;scroll-margin-top:12px}.math-stage-nav button{font-size:14px}.math-stepper{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;gap:8px;margin:6px 0 16px}.math-stepper span{font-weight:700}.math-controls,.math-model,.math-proof{display:none}.math-wrap[data-stage="0"] .math-model,.math-wrap[data-stage="1"] .math-controls,.math-wrap[data-stage="2"] .math-proof{display:block}.math-preview{margin-bottom:10px}.math-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.math-keypad button{font-size:22px}.math-primary-action{margin:14px 0}.math-primary-action>button{width:100%}.math-wrap summary{min-height:48px;cursor:pointer;padding:10px 0;font-weight:600}.math-wrap button:focus-visible,.math-wrap summary:focus-visible{outline:3px solid ${THEME.accent};outline-offset:3px}@media(min-width:800px){.math-nav{left:50%;transform:translateX(-50%);max-width:650px;width:100%;border-radius:16px 16px 0 0}.math-preview{max-width:100%}}@media(max-width:600px){.math-wrap[data-tab="lab"] .math-hero{display:none}.math-wrap:has(input:not([type=range]):focus,textarea:focus) .math-nav{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}` }),
-      sessionSeconds >= 1200 && !breakClosed && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Banner, { variant: "info", children: [
-        "G\xFCzel \xE7al\u0131\u015Ft\u0131n! Biraz uza\u011Fa bak\u0131p k\u0131sa bir ekran molas\u0131 ver.",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => {
-          setBreakClosed(true);
-          play(false);
-        }, children: "Tamam, mola veriyorum" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Pill, { variant: "accent", children: "MATEMAT\u0130K KE\u015EF\u0130 \u2022 5. SINIF" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { children: "Bug\xFCn ne ke\u015Ffedelim? \u{1F9ED}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { children: "\xD6nce bak, sonra de\u011Fi\u015Ftir, en son kendin dene. H\u0131z yar\u0131\u015F\u0131 yok!" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("progress", { "aria-label": "Do\u011Fru cevap verilen ke\u015Fifler", max: 24, value: lessons.filter((x) => p.passed[x.id]).length }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { children: [
-          lessons.filter((x) => p.passed[x.id]).length,
-          "/24 ke\u015Fifte do\u011Fru cevap \u{1F31F}"
-        ] }),
-        p.tab === "campus" && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-primary-action", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Button, { onClick: () => select(l.id), children: [
-          p.records.length ? "Kald\u0131\u011F\u0131m ke\u015Ffe d\xF6n" : "\u0130lk ke\u015Ffe ba\u015Fla",
-          " \u2192"
-        ] }) })
-      ] }),
+    const content = /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("style", { children: `.math-wrap{display:flex;flex-direction:column;gap:16px;color:${THEME.text};line-height:1.6;font-size:16px;padding-bottom:110px}.math-wrap *{box-sizing:border-box;min-width:0}.math-wrap h2{font-size:clamp(21px,5vw,28px);line-height:1.35}.math-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.math-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.math-small{font-size:14px;color:${THEME.muted}}.math-wrap button{min-height:50px;white-space:normal;touch-action:manipulation;font-size:16px}.math-wrap input,.math-wrap textarea,.math-wrap select{font-size:16px!important;max-width:100%}.math-wrap input:not([type=range]),.math-wrap select{min-height:50px}.math-wrap input[type=range]{min-height:44px;touch-action:pan-y}.math-wrap summary{padding:12px 0;min-height:48px;font-weight:600;cursor:pointer}.math-wrap svg{display:block;margin:auto;max-width:100%}.math-wrap progress{width:100%;accent-color:${THEME.success}}.math-primary-action{margin:16px 0}.math-primary-action>button{width:100%}.exam-field{margin:14px 0}.math-stepper{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;gap:8px;margin:6px 0 16px}.math-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:${THEME.card};border-top:1px solid ${THEME.border}}.math-nav button{font-size:14px;min-height:54px}.math-wrap button:focus-visible,.math-wrap summary:focus-visible{outline:3px solid ${THEME.accent};outline-offset:3px}@media(min-width:800px){.math-nav{left:50%;transform:translateX(-50%);max-width:650px;width:100%;border-radius:16px 16px 0 0}}@media(max-width:600px){.math-wrap:has(input:not([type=range]):focus,textarea:focus) .math-nav{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}` }),
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CloudStatus, { cloud }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("nav", { className: "math-nav", "aria-label": "Ana gezinme", "data-coachmark-step": "nav", children: [["campus", "\u{1F9ED} Ke\u015Ffet"], ["lab", "\u{1F52C} Deneyim"], ["journal", "\u{1F4D2} G\xFCncem"]].map(([tab, label]) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: p.tab === tab ? "primary" : "secondary", "aria-current": p.tab === tab ? "page" : void 0, onClick: () => navigate(tab), children: label }, tab)) }),
-      p.tab === "campus" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      seconds >= 1200 && !breakClosed && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Banner, { variant: "info", children: [
+        "G\xFCzel \xE7al\u0131\u015Ft\u0131n! Ekrandan uzakla\u015F\u0131p k\u0131sa bir mola ver.",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => setBreakClosed(true), children: "Mola verece\u011Fim" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("nav", { className: "math-nav", "aria-label": "Ana gezinme", "data-coachmark-step": "nav", children: [["campus", "\u{1F4DA} \xC7al\u0131\u015F"], ["lab", "\u270F\uFE0F Denemem"], ["journal", "\u{1F4D2} G\xFCncem"]].map(([tab, label]) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: p.tab === tab ? "primary" : "secondary", "aria-current": p.tab === tab ? "page" : void 0, onClick: () => navigate(tab), children: label }, tab)) }),
+      !["parent", "journal"].includes(p.tab) && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ExamWorkspace, { p, setParams, setStage, cloudReady: cloud.session?.role !== "child" || cloud.ready }),
+      p.tab === "parent" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CloudParent, { cloud }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => navigate("campus"), children: "\xC7al\u0131\u015Fma plan\u0131na d\xF6n" }),
         /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "3B kamp\xFCs\xFC g\xF6rmek ister misin?" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "3B matematik kamp\xFCs\xFC", icon: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Compass, { size: 18 }), "data-coachmark-step": "campus", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Campus, { p, onSelect: select }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchSlider, { label: "Kamp\xFCs\xFC d\xF6nd\xFCr", value: p.turn, min: -180, max: 180, step: 5, onChange: (turn) => setParams({ turn }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "math-small", children: "\xDC\xE7 boyutlu koordinatlar\u0131n \u015Fematik izd\xFC\u015F\xFCm\xFC; konular\u0131n geometrik \xE7izimleri laboratuvarda d\xFCzlemde g\xF6sterilir. Bina numaralar\u0131 a\u015Fa\u011F\u0131daki listeyle e\u015Fle\u015Fir. Telefonda a\u015Fa\u011F\u0131daki b\xFCy\xFCk konu d\xFC\u011Fmelerini de kullanabilirsin." })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "G\xF6revini se\xE7", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TextInput, { label: "Konu ara", value: search, onChange: setSearch }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Select, { label: "Tema", value: filter, onChange: setFilter, options: [{ value: "all", label: "B\xFCt\xFCn temalar" }, ...themes.map((label, i) => ({ value: String(i), label }))] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-list", children: lessons.filter((x) => (filter === "all" || x.unit === Number(filter)) && x.name.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr"))).map((x) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Button, { variant: "secondary", onClick: () => select(x.id), children: [
-            p.passed[x.id] ? "\u2B50" : "\u25CB",
-            " ",
-            lessons.indexOf(x) + 1,
-            ". ",
-            x.name
-          ] }, x.id)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Kitap ve yeti\u015Fkin b\xF6l\xFCm\xFC" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => navigate("book"), children: "Kitap haritas\u0131" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => navigate("parent"), children: "Ebeveyn / \xF6\u011Fretmen" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "math-small", children: "Yaln\u0131z y\xFCklenen 1. kitab\u0131n \xFC\xE7 temas\u0131. Her sorunun bire bir kopyas\u0131 de\u011Fildir." })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Bu bilgisayar\u0131n yerel g\xFCncesi \xB7 telefondaki \xE7evrimi\xE7i kay\u0131t de\u011Fildir" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ExamSummary, { params: p })
         ] })
       ] }),
-      p.tab === "lab" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: l.name, icon: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Calculator, { size: 18 }), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Ba\u015Fka bir konu se\xE7" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Select, { label: "\u0130stasyon de\u011Fi\u015Ftir", value: l.id, onChange: select, options: lessons.map((x, i) => ({ value: x.id, label: `${i + 1}. ${x.name}` })) })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Pill, { children: themes[l.unit] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Pill, { children: [
-              "Kitap / PDF s. ",
-              l.pages
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: l.goal })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("nav", { className: "math-stage-nav", "aria-label": "Ke\u015Fif ad\u0131mlar\u0131", children: ["1 \xB7 Bak", "2 \xB7 De\u011Fi\u015Ftir", "3 \xB7 Cevapla"].map((label, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: stage === i ? "primary" : "secondary", "aria-current": stage === i ? "step" : void 0, onClick: () => changeStage(i), children: label }, i)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-grid", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-controls", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "2 \xB7 Bir \u015Feyi de\u011Fi\u015Ftir", "data-coachmark-step": "controls", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Bir de\u011Feri de\u011Fi\u015Ftir. Modelde ne olaca\u011F\u0131n\u0131 tahmin et." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-preview", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchLab, { p, phase }) }),
-            ["point", "circle", "lines", "three", "pairs", "polygon", "geoquiz", "operations", "numquiz", "missing"].includes(l.id) && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Select, { label: "Model / i\u015Flem", value: p.mode, onChange: (mode) => {
-              setParams({ mode, answer: "" });
-              showResult(false);
-            }, options: modes }),
-            geo && ["angle", "lines", "three", "pairs", "triangle", "construct"].includes(l.id) && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchSlider, { label: ["triangle", "construct"].includes(l.id) ? "AB / \xFC\xE7\xFCnc\xFC kenar (br)" : "A\xE7\u0131 (derece)", min: ["triangle", "construct"].includes(l.id) ? 1 : l.id === "angle" ? 0 : 10, max: ["triangle", "construct"].includes(l.id) ? 12 : l.id === "angle" ? 360 : 170, step: 1, value: p.a, onChange: (a) => {
-              setParams({ a, answer: "" });
-              showResult(false);
-            } }),
-            (geo && !["angle", "lines", "three", "pairs"].includes(l.id) || rect2 || ["number", "compare"].includes(l.id)) && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchSlider, { label: l.id === "number" ? "Sa\u011Fdan basamak s\u0131ras\u0131" : l.id === "compare" ? "Yuvarlama basama\u011F\u0131 (10 \xFCzeri)" : l.id === "fixedA" ? "Kenar \xE7ifti se\xE7 (1\u20135)" : ["polygon", "geoquiz"].includes(l.id) ? "Kenar say\u0131s\u0131" : "Birinci uzunluk / yar\u0131\xE7ap (br)", min: ["polygon", "geoquiz"].includes(l.id) ? 3 : 1, max: ["number", "compare"].includes(l.id) ? 9 : l.id === "fixedP" ? 19 : l.id === "fixedA" ? 5 : 12, step: 1, value: p.b, onChange: (b) => {
-              setParams({ b, answer: "" });
-              showResult(false);
-            } }),
-            (["triangle", "construct", "perpendicular"].includes(l.id) || rect2 && !["fixedA", "fixedP"].includes(l.id)) && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchSlider, { label: "\u0130kinci uzunluk (br)", value: p.c, min: 1, max: 12, step: 1, onChange: (c) => {
-              setParams({ c, answer: "" });
-              showResult(false);
-            } }),
-            nums && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NumberInput, { label: l.id === "budget" ? "B\xFCt\xE7e (TL)" : "Birinci do\u011Fal say\u0131", value: p.n, min: 0, max: l.id === "number" || l.id === "compare" ? 999999999 : l.id === "napier" ? 999999 : 9999999, step: 1, onChange: (n) => {
-                setParams({ n: Math.floor(Math.max(0, Math.min(l.id === "number" || l.id === "compare" ? 999999999 : l.id === "napier" ? 999999 : 9999999, n))), answer: "" });
-                showResult(false);
-              } }),
-              l.id !== "number" && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NumberInput, { label: l.id === "budget" ? "Birim fiyat (TL)" : l.id === "napier" ? "\xC7arpan / sat\u0131r (1\u20139)" : "\u0130kinci do\u011Fal say\u0131 / b\xF6len", value: p.m, min: 1, max: l.id === "napier" ? 9 : 99999, step: 1, onChange: (m) => {
-                setParams({ m: Math.floor(Math.max(1, Math.min(l.id === "napier" ? 9 : 99999, m))), answer: "" });
-                showResult(false);
-              } })
+      p.tab === "journal" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "Yaz\u0131l\u0131 haz\u0131rl\u0131k g\xFCncem", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Denemelerin ve al\u0131\u015Ft\u0131rmalar\u0131n burada. Eski ke\u015Fif kay\u0131tlar\u0131n da silinmedi." }),
+          examRecords(p.records).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Hen\xFCz yeni haz\u0131rl\u0131k kayd\u0131 yok. \xC7al\u0131\u015F b\xF6l\xFCm\xFCnden bir konu se\xE7." }) : examRecords(p.records).slice().reverse().map((s) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("summary", { children: [
+              s.name,
+              " \xB7 ",
+              s.finished ? s.result : "S\xFCr\xFCyor",
+              " \xB7 ",
+              new Date(s.at).toLocaleString("tr-TR")
             ] }),
-            l.id === "design" && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NumberInput, { label: "\xC7it metre fiyat\u0131 (TL)", value: p.m, min: 1, max: 99999, onChange: (m) => setParams({ m: Math.floor(Math.max(1, Math.min(99999, m))) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(RunButton, { onClick: run, phase: run.running ? "running" : "idle", elapsedSeconds: 0, children: "Deneyi \xE7al\u0131\u015Ft\u0131r ve kaydet" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "math-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => play(!playing), children: playing ? "Duraklat" : "Animasyonu ba\u015Flat" }),
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "ghost", onClick: () => select(l.id), children: "Parametreleri s\u0131f\u0131rla" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "math-small", children: "Animasyon bir kez oynar ve durur; \xF6l\xE7\xFCler de\u011Fi\u015Fmez. S\u0131f\u0131rlama g\xFCnceni silmez." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-primary-action", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { onClick: () => changeStage(2), children: "\u015Eimdi kendim cevaplayay\u0131m \u2192" }) })
-          ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-model", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "1 \xB7 Modele bak", "data-coachmark-step": "model", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "\u015Eekilde neler g\xF6r\xFCyorsun? Sonucu a\xE7madan \xF6nce tahmin et." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TouchLab, { p, phase }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Toggle, { label: "Hesaplanan sonucu g\xF6ster", checked: show, onChange: showResult }),
-            show && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: t.valid ? "info" : "warning", children: t.result }),
-            !t.valid && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: "warning", children: "Ge\xE7ersiz durum da bir ke\u015Fiftir. Kenarlar\u0131 veya i\u015Flemdeki say\u0131lar\u0131 de\u011Fi\u015Ftirip yeniden dene." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-primary-action", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { onClick: () => changeStage(1), children: "Bir de\u011Feri de\u011Fi\u015Ftireyim \u2192" }) })
-          ] }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-proof", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "3 \xB7 Kendin dene", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h3", { children: t.question }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-answer", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TextInput, { label: "Cevab\u0131m", hint: "Binlik ay\u0131r\u0131c\u0131 kullanma; \xF6rnek: 123456.", value: p.answer, onChange: (answer) => {
-            setParams({ answer });
-            setFeedback("");
-          }, placeholder: "Buraya say\u0131 yaz" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => setPad((v) => !v), children: pad ? "Say\u0131 tu\u015Flar\u0131n\u0131 kapat" : "Say\u0131 tu\u015Flar\u0131n\u0131 a\xE7" }),
-          pad && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-keypad", "aria-label": "Cevap say\u0131 tu\u015Flar\u0131", children: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "\u2212", "0", "\u232B"].map((k) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", "aria-label": k === "\u232B" ? "Son rakam\u0131 sil" : k === "\u2212" ? "Eksi i\u015Fareti" : k, onClick: () => {
-            setParams({ answer: k === "\u232B" ? p.answer.slice(0, -1) : k === "\u2212" ? p.answer.startsWith("-") ? p.answer.slice(1) : "-" + p.answer : (p.answer + k).slice(0, 16) });
-            setFeedback("");
-          }, children: k }, k)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "math-primary-action", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { onClick: check, children: "Cevab\u0131m\u0131 kontrol et" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => setHint((v) => !v), children: hint ? "\u0130pucunu kapat" : "Bir ipucu isterim" }),
-          hint && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: "info", children: t.explanation }),
-          feedback && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: feedback.startsWith("Harika") ? "success" : "warning", children: feedback }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: s.questions.map((q) => q.title).join(" \xB7 ") }),
+            s.finished && s.questions.map((q, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("strong", { children: [
+                i + 1,
+                ". ",
+                q.title
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { children: [
+                "Cevaplar\u0131m: ",
+                s.answers[i].join(" / ") || "Bo\u015F"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: q.solution }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { children: [
+                "A\xE7\u0131klamam: ",
+                s.explanations[i] || "Yok"
+              ] })
+            ] }, q.id))
+          ] }, s.id)),
           /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Nas\u0131l buldu\u011Fumu yazmak istiyorum" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Textarea, { label: "Nas\u0131l buldun? Hangi de\u011Fi\u015Fkeni de\u011Fi\u015Ftirdin?", value: p.notes[l.id] || "", onChange: (v) => setParams({ notes: { ...p.notes, [l.id]: v } }), rows: 3 }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "math-small", children: "A\xE7\u0131klaman\u0131 bir yeti\u015Fkinle birlikte inceleyebilirsin." })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => select(lessons[(lessons.indexOf(l) + 1) % lessons.length].id), children: "Sonraki ke\u015Fif \u2192" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => navigate("campus"), children: "Bug\xFCnl\xFCk bu kadar \xB7 Ke\u015Ffe d\xF6n" })
-        ] }) })
-      ] }),
-      p.tab === "book" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Banner, { variant: "info", children: [
-          "Kaynak: y\xFCkledi\u011Fin MEB 5. s\u0131n\u0131f Matematik ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("strong", { children: "1. Kitap" }),
-          " (171 PDF sayfas\u0131). \xDC\xE7 teman\u0131n ana konu ba\u015Fl\u0131klar\u0131 i\u015Flendi. Bu s\xFCr\xFCm b\xFCt\xFCn kitaptaki her sorunun bire bir sim\xFClasyonu veya y\u0131l\u0131n t\xFCm matematik m\xFCfredat\u0131 de\u011Fildir; 2. kitap y\xFCklenmedi. Metin, \xE7izim ve al\u0131\u015Ft\u0131rmalar \xF6zg\xFCnd\xFCr."
-        ] }),
-        themes.map((theme, u) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Card, { title: theme, children: lessons.filter((x) => x.unit === u).map((x) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { style: { marginBottom: 16 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => select(x.id), children: x.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "math-small", children: [
-            "s. ",
-            x.pages,
-            " \u2022 ",
-            x.goal
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Eski 24 istasyonun ar\u015Fivi" }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Bu kay\u0131tlar yaz\u0131l\u0131 haz\u0131rl\u0131\u011F\u0131n\u0131n ba\u015Far\u0131 hesab\u0131na kat\u0131lmaz." }),
+            p.records.filter((r) => r?.kind !== "exam-session").slice().reverse().map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: r.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: r.result }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: r.note || "" })
+            ] }, i))
           ] })
-        ] }, x.id)) }, theme))
-      ] }),
-      p.tab === "journal" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "Ke\u015Fif g\xFCncem", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(StatGrid, { stats: [{ label: "G\xF6zlem", value: p.records.length }, { label: "Say\u0131sal kontrol", value: Object.values(p.passed).filter(Boolean).length }], columns: 2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Deneylerini burada sakl\u0131yoruz. Yeni bir ke\u015Fif i\xE7in alttaki Ke\u015Ffet d\xFC\u011Fmesine dokun." }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Yeti\u015Fkinle birlikte \xB7 yedekleme" }),
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Card, { title: "Yeti\u015Fkinle birlikte \xB7 yedekleme", children: [
           /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { onClick: download, children: "JSON yede\u011Fini indir" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Textarea, { label: "JSON yede\u011Fini buraya yap\u0131\u015Ft\u0131rarak geri y\xFCkle", value: restore, onChange: setRestore, rows: 3 }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Textarea, { label: "JSON yede\u011Fini yap\u0131\u015Ft\u0131r", value: restore, onChange: setRestore, rows: 3 }),
           /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => {
             try {
+              if (restore.length > 15e5) throw Error("Yedek \xE7ok b\xFCy\xFCk.");
               const r = JSON.parse(restore);
-              if (r.version !== 1 || !r.params || !Array.isArray(r.params.records) || !lessons.some((l2) => l2.id === r.params.lesson)) throw new Error("Ge\xE7erli v1 matematik yede\u011Fi se\xE7.");
-              const q = { ...defaults, ...r.params };
-              for (const key of ["a", "b", "c", "n", "m", "turn"]) if (!Number.isFinite(q[key])) throw new Error("Say\u0131sal parametre ge\xE7ersiz.");
-              const clean = { ...q, a: Math.max(0, Math.min(360, q.a)), b: Math.max(1, Math.min(19, Math.round(q.b))), c: Math.max(1, Math.min(12, Math.round(q.c))), n: Math.max(0, Math.min(999999999, Math.floor(q.n))), m: Math.max(1, Math.min(99999, Math.floor(q.m))), tab: "journal", records: q.records.filter((x) => x && typeof x.name === "string" && typeof x.result === "string").slice(-200), notes: q.notes && typeof q.notes === "object" ? q.notes : {}, passed: q.passed && typeof q.passed === "object" ? q.passed : {} };
-              setParams(clean);
-              setNotice("Yedek geri y\xFCklendi.");
+              if (r.version !== 1 || !r.params || !Array.isArray(r.params.records)) throw Error("Ge\xE7erli v1 g\xFCnce yede\u011Fi se\xE7.");
+              if (r.params.records.some((x) => x?.kind === "exam-session" && !readSession(x))) throw Error("Deneme kayd\u0131n\u0131n bi\xE7imi ge\xE7ersiz.");
+              const clean = cloudParams(r.params);
+              setParams({ ...clean, tab: "journal" });
               setRestore("");
+              setNotice("G\xFCnce geri y\xFCklendi. E\u015Fle\u015Fmi\u015F cihaz\u0131n g\xFCncesine aktar\u0131labilir.");
             } catch (e) {
               setNotice("Y\xFCkleme ba\u015Far\u0131s\u0131z: " + String(e));
             }
-          }, children: "Yede\u011Fi geri y\xFCkle" })
-        ] }),
-        p.records.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Hen\xFCz g\xF6zlem yok. Laboratuvarda deneyi \xE7al\u0131\u015Ft\u0131r." }) : p.records.slice().reverse().map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("summary", { children: [
-            r.name,
-            " \u2022 ",
-            new Date(r.at).toLocaleString("tr-TR")
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: r.result }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { children: [
-            "Not: ",
-            r.note || "G\xF6zlem an\u0131nda not eklenmedi."
-          ] })
-        ] }, i))
+          }, children: "Yede\u011Fi geri y\xFCkle" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "math-small", children: "Yedek, cihaz e\u015Fle\u015Ftirme anahtar\u0131n\u0131 veya parolay\u0131 i\xE7ermez. Geri y\xFCkleme mevcut g\xFCncenin yerini al\u0131r; \xF6nce kendi yede\u011Fini al." })
+        ] })
       ] }),
-      p.tab === "parent" && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CloudParent, { cloud }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Bu taray\u0131c\u0131n\u0131n yerel kay\u0131tlar\u0131 \xB7 \xE7evrimi\xE7i \xF6\u011Frenci kayd\u0131 de\u011Fildir" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: "info", children: "A\u015Fa\u011F\u0131daki yerel g\xF6r\xFCn\xFCm parola korumal\u0131 de\u011Fildir. Telefonun g\xFCncesini izlemek i\xE7in \xFCstteki \xE7evrimi\xE7i ebeveyn panelini kullan\u0131n. \xC7ocuk ad\u0131, reklam ve d\u0131\u015F yapay zek\xE2 \xE7a\u011Fr\u0131s\u0131 yok." }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Card, { title: "Bu cihaz\u0131n \xF6\u011Frenme kay\u0131tlar\u0131", children: lessons.map((x) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("summary", { children: [
-              p.passed[x.id] ? "\u2B50" : "\u25CB",
-              " ",
-              x.name
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { children: [
-              "Say\u0131sal kontrol: ",
-              p.passed[x.id] ? "Ba\u015Far\u0131l\u0131" : "Hen\xFCz kan\u0131t yok",
-              " \u2022 G\xF6zlem: ",
-              p.records.filter((r) => r.lesson === x.id).length
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { children: [
-              "\xD6\u011Frenci a\xE7\u0131klamas\u0131: ",
-              p.notes[x.id] || "Hen\xFCz yaz\u0131lmad\u0131."
-            ] })
-          ] }, x.id)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: "warning", children: "24 kontrol\xFCn tamamlanmas\u0131 tek ba\u015F\u0131na kazan\u0131m ustal\u0131\u011F\u0131 g\xF6stermez. \xD6l\xE7me, in\u015Fa, tahmin ve gerek\xE7elendirme becerilerini farkl\u0131 sorularla ayr\u0131ca de\u011Ferlendirin." })
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("details", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children: "Yeti\u015Fkin b\xF6l\xFCm\xFC ve kullan\u0131m notlar\u0131" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Button, { variant: "secondary", onClick: () => navigate("parent"), children: "Ebeveyn / \xF6\u011Fretmen" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Deneme da\u011F\u0131l\u0131m\u0131 y\xFCklenen Senaryo 4 g\xF6rselinden al\u0131nd\u0131. Sorular \xF6zg\xFCn haz\u0131rl\u0131k sorular\u0131d\u0131r. Instagram ba\u011Flant\u0131lar\u0131 k\u0131smen eri\u015Filebilir; b\xFCt\xFCn kanal i\xE7eriklerinin incelendi\u011Fi iddia edilmez. Ayr\u0131nt\u0131lar teslim edilen haz\u0131rl\u0131k notunda." }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "20 dakikada bir mola ver. Ger\xE7ek ad, okul, adres ve parola yazma. Kamera veya ekran payla\u015F\u0131m\u0131 yok." })
       ] }),
       notice && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Banner, { variant: "info", onDismiss: () => setNotice(""), children: notice }),
       /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "math-small", children: [
-        cloud.session?.role === "child" ? cloud.status : standalone ? state.status : "Ara\xE7 parametreleri Academia Co-scientist hesab\u0131ndaki ara\xE7 kayd\u0131nda saklan\u0131r; JSON yede\u011Fiyle ta\u015F\u0131nabilir.",
-        " Modeller ekran \xF6l\xE7e\u011Finde ve \u015Fematiktir; ekrandan cetvelle fiziksel \xF6l\xE7\xFCm yapma. \xC7emberler \xFC\xE7gen panelinde kadraj d\u0131\u015F\u0131nda kalabilir. Her 20 dakikada ekran molas\u0131 ver."
+        cloud.session?.role === "child" ? cloud.status : standalone ? state.status : "Ara\xE7 kay\u0131tlar\u0131 Academia Co-scientist hesab\u0131nda saklan\u0131r.",
+        " Ayn\u0131 telefon, taray\u0131c\u0131 ve mevcut e\u015Fle\u015Ftirme korunur. Bekleyen aktar\u0131m tamamlanmadan taray\u0131c\u0131 verilerini silme."
       ] })
     ] });
-    return standalone ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("main", { style: { maxWidth: 1100, margin: "auto", padding: "max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left))" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { style: { fontSize: 20, margin: "8px 0 14px" }, children: "MATEMAT\u0130K KA\u015E\u0130F\u0130 3D" }),
+    return standalone ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("main", { style: { maxWidth: 1e3, margin: "auto", padding: "max(12px, env(safe-area-inset-top)) 12px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { style: { fontSize: 20 }, children: "MATEMAT\u0130K KA\u015E\u0130F\u0130 3D" }),
       content
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(AppShell, { title: "MATEMAT\u0130K KA\u015E\u0130F\u0130 3D", icon: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Calculator, { size: 20 }), description: "5. s\u0131n\u0131f 1. kitap \u2022 24 interaktif istasyon, 3B kamp\xFCs ve ke\u015Fif g\xFCncesi", tourSteps: TOUR, children: content });
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(AppShell, { title: "MATEMAT\u0130K KA\u015E\u0130F\u0130 3D", icon: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Calculator, { size: 20 }), description: "5. s\u0131n\u0131f 1. d\xF6nem 2. yaz\u0131l\u0131 \xB7 Senaryo 4 \xB7 d\xF6rt konu, alt\u0131 soru", tourSteps: TOUR, children: content });
   }
 
   // apps/matematkKaf3d/src/index.tsx
