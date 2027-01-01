@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9f8f6"><title>MATEMATİK KAŞİFİ 3D</title><style>html{scroll-padding-bottom:100px}body{margin:0;background:#f9f8f6;font-family:system-ui,sans-serif;overflow-wrap:break-word}button,input,select,textarea{font:inherit}svg{max-width:100%}</style></head><body><div id="root"></div><script>window.MATH_STANDALONE=true;</script><script>(() => {
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9f8f6"><title>MATEMATİK KAŞİFİ 3D</title><style>html{scroll-padding-bottom:100px}body{margin:0;background:#f9f8f6;font-family:system-ui,sans-serif;overflow-wrap:break-word}button,input,select,textarea{font:inherit}svg{max-width:100%}</style></head><body><div id="root"></div><script>window.MATH_STANDALONE=true;window.MATH_FIREBASE_FETCH=window.fetch.bind(window);</script><script>(() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27115,7 +27115,8 @@ ${err.stack ?? ""}`.toLowerCase();
   async function request(url, init = {}) {
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15e3);
     try {
-      const r = await fetch(url, { ...init, signal: ctrl.signal });
+      const firebaseFetch = window.MATH_FIREBASE_FETCH || fetch;
+      const r = await firebaseFetch(url, { ...init, signal: ctrl.signal });
       const j = await r.json();
       if (!r.ok) {
         const err = new Error(j.error?.message || "\u0130stek ba\u015Far\u0131s\u0131z");
